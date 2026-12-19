@@ -1,0 +1,1182 @@
+            %%==============================================================
+            %% Modelo de TCC para o curso de Sistemas de Informação
+            %% da Universidade Federal de Viçosa - Campus de Rio Paranaíba
+            %% Autor: Rodrigo Smarzaro (smarzaro@ufv.br)
+            %% Última versão Março/2014
+            %% Arquivo em formato UTF-8
+            %% Compilar com pdftex
+            % %Precisa do arquivo UFV.sty
+            %%==============================================================
+    
+            \documentclass[
+                % -- opções da classe memoir --
+                12pt,				    % tamanho da fonte
+                openright,			    % capítulos começam em pág ímpar (insere página vazia caso preciso)
+                oneside,			    % para impressão só no anverso. Oposto a twoside
+                a4paper,			    % tamanho do papel.
+                % -- opções do pacote abntex2 --
+                % chapter=TITLE,         % Títulos em maiúsculas
+                sumario=tradicional,    % Sumário padrão memoir (mais bonito "imo")
+                % -- opções do pacote babelccccx  --
+                english,			    % idioma adicional para hifenização
+                brazil
+                % o último idioma é o principal do documento
+                ]{abntex2}              % Personaliza a capa. Precisa do arquivo ufv.cls para funcionar.
+    
+    
+    
+            % Pacotes fundamentais
+            \usepackage{abntex2-UFV}        % Personalização para a Universidade Federal de Viçosa
+            \usepackage{lmodern}			% Usa a fonte Latin Modern			
+            \usepackage[T1]{fontenc}		% Selecao de codigos de fonte de saída
+            \usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+            \usepackage{hyperref}
+            %\usepackage[colorlinks,linkcolor=blue]{hyperref}
+    
+            \usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+            \usepackage{graphicx}			% Inclusão de gráficos
+            \usepackage{booktabs}           % \toprule, \midrule e \bottomrule para tabelas
+            % Sistema autor-data com títulos nas referências em negrito
+            \usepackage[alf,abnt-emphasize=bf]{abntex2cite}	
+    \usepackage{csquotes}
+    \usepackage{amsmath}
+    \usepackage{float}
+    \usepackage{icomma}
+    
+            \newfloat{nofloat}{H}{lof}
+            \floatname{nofloat}{Figure}
+    
+            % ---
+            % CONFIGURAÇÕES DE PACOTES
+            % ---
+    
+            % Informações de dados para CAPA e FOLHA DE ROSTO
+            \titulo{GRADEON: UMA FERRAMENTA DE VISUALIZAÇÃO PARA AUXÍLIO NA ESCOLHA DO PLANO DE ESTUDOS DOS ALUNOS DO CURSO DE SISTEMAS DE INFORMAÇÃO DA UFV CAMPUS RIO PARANAÍBA}
+            \autor{Lucas Souza Franco}
+            \local{Rio Paranaíba}
+            \data{2026}
+            \orientador{Adriana Zanella Martinhago}    % redefinido no abntex2-UFV para aceitar Instituição (default = UFV-CRP)
+            %\coorientador{Nome do Coorientador}
+            \instituicao{Universidade Federal de Viçosa}
+    
+            \campus{\emph{Campus} de Rio Paranaíba}      % pacote abntex2-UFV
+            \curso{Sistemas de Informação}               % pacote abntex2-UFV
+            \membrobancaA{Membro da Banca A}             % pacote abntex2-UFV default = UFV-CRP
+            \membrobancaB[UFMG]{Membro da Banca B}       % pacote abntex2-UFV default = UFV-CRP
+            \databanca{\today}                           % pacote abntex2-UFV
+    
+            % O preambulo deve conter o tipo do trabalho, o objetivo,
+            % o nome da instituição e a área de concentração
+            \preambulo{Monografia apresentada ao curso de Sistemas de Informação da Universidade Federal de Viçosa, \textit{Campus} Rio Paranaíba, como requisito parcial para a obtenção do título de Bacharel em Sistemas de Informação}
+            % ---
+    
+            % ---
+            % Configurações de aparência do PDF final
+    
+            % informações para o arquivo pdf de saída
+            % Interessante alterar a cor dos links para preto(black)
+            % para imprimir
+            \makeatletter
+            \hypersetup{
+                    % metadados
+                    pdftitle={\@title},
+                    pdfauthor={\@author},
+                    pdfsubject={\imprimirpreambulo},
+                    pdfcreator={LaTeX with abnTeX2},
+                    colorlinks=true,   % false: links em frame; true: links coloridos
+                    linkcolor=black,    % cor dos links no documento
+                    citecolor=blue,    % cor dos links para a bibliografia
+                    filecolor=magenta, % cor dos links para arquivos
+                    urlcolor=blue,     % cor dos links para sites
+                    bookmarksdepth=4   % profundidade do sumário do PDF
+            }
+            \makeatother
+            % ---
+    
+            \begin{document}
+            % Retira espaço extra obsoleto entre as frases.
+            \frenchspacing
+    
+            % ----------------------------------------------------------
+            % ELEMENTOS PRÉ-TEXTUAIS
+            % ----------------------------------------------------------
+            \pretextual
+    
+            % Capa
+            \imprimircapa
+    
+            % Folha de rosto
+            \imprimirfolhaderosto
+            % ---
+    
+            % Inserir folha de aprovação
+            %\imprimirfolhadeaprovacao
+    
+            % Dedicatoria removida da versao da banca (orientacao da orientadora, PDF p.3). Reativar na versao final se houver dedicatoria.
+            % Dedicatória
+            \begin{dedicatoria}
+    \vspace*{\fill}
+    \noindent\hfill
+    \begin{minipage}{0.8\textwidth}
+        \raggedleft
+        \itshape
+        \setlength{\parskip}{0.8em}
+
+        Aos meus pais, que sonharam tudo isso antes
+        mesmo de mim e que, de alguma forma, em algum
+        lugar, devem estar acompanhando tudo. 
+        
+        À minha avó, que doou seus preciosos anos de vida 
+        para que eu pudesse sonhar com segurança.
+
+        À UFV, que, nos últimos anos, me deu os
+        recursos necessários para sobreviver, viver e
+        estar pronto quando a sorte viesse. Espero que
+        este trabalho devolva à instituição ao menos
+        uma ínfima fração de tudo o que dela recebi.
+
+        E, por fim, a Deus, que vem escrevendo minha
+        vida desde antes de eu escrever a primeira
+        palavra deste trabalho.
+
+    \end{minipage}
+    \par
+    \vspace*{1cm}
+\end{dedicatoria}
+            % ---
+    
+            % Agradecimentos
+            
+            % ---
+    
+            % Epígrafe
+            %\begin{epigrafe}
+                %\vspace*{\fill}
+            	%\begin{flushright}
+            	%	\textit{``Word? nunca mais.''\\
+            	%	(Qualquer usuário de \LaTeX)}
+            	%\end{flushright}
+            %\end{epigrafe}
+            % ---
+    
+            % RESUMOS
+    
+            % resumo em português
+            \begin{resumo}
+            \noindent
+                A elaboração da grade horária semestral exige que o estudante concilie informações dispersas entre matriz curricular, horários de turmas e dados históricos de insucesso acadêmico, o que torna o planejamento acadêmico um processo fragmentado e propenso a escolhas desbalanceadas. Para apoiar essa tomada de decisão, desenvolveu-se o GRADEON, uma aplicação web voltada ao curso de Sistemas de Informação da UFV \textit{Campus} Rio Paranaíba que integra a visualização da matriz curricular, a simulação interativa de horários e um mecanismo heurístico de balanceamento de esforço acadêmico. Os dados estruturais das disciplinas e as ofertas de turmas foram obtidos via \textit{web scraping} do catálogo oficial e do sistema do Registro Escolar, enquanto os índices históricos de insucesso acadêmico foram extraídos do Portal de Dados Abertos da UFV. Os testes realizados indicaram que a integração das informações e a heurística proposta permitem ao estudante explorar diferentes composições de plano de estudos e visualizar seus efeitos sobre o \textit{score} de balanceamento e a ocorrência de conflitos de horário, oferecendo suporte analítico consultivo ao discente sem comprometer sua autonomia de escolha.
+            \vspace{\onelineskip}
+    
+            \noindent
+            \textbf{Palavras-chave}: Grade de horários, visualização de dados, grade curricular.
+            \end{resumo}
+    
+            % resumo em inglês
+            \begin{resumo}[Abstract]
+            \begin{otherlanguage*}{english}
+            \noindent
+            Building a semester timetable requires students to reconcile scattered information across curricula, course schedules, and historical academic failure data, making academic planning a fragmented process prone to unbalanced choices. To support this decision-making, GRADEON was developed — a web application for the Information Systems program at UFV, Campus Rio Paranaíba, that integrates curriculum visualization, interactive schedule simulation, and a heuristic academic effort balancing mechanism. Curricular data and course offerings were obtained through web scraping of the official catalog and the Registrar's Office system, while historical academic failure rates were extracted from UFV's Open Data Portal. The tests conducted indicated that the integration of information and the proposed heuristic allow students to explore different study plan compositions and visualize their effects on the balancing score and on the occurrence of schedule conflicts, offering consultative analytical support without compromising student autonomy.
+            %
+            \vspace{\onelineskip}
+    
+            \noindent
+            \textbf{Keywords}: Timetabling, data visualization, curriculum.
+            \end{otherlanguage*}
+            \end{resumo}
+    
+            % inserir lista de ilustrações
+            \pdfbookmark[0]{\listfigurename}{lof}
+            \listoffigures*
+            \cleardoublepage
+            % ---
+    
+            % inserir lista de tabelas
+            \pdfbookmark[0]{\listtablename}{lot}
+            \listoftables*
+            \cleardoublepage
+            % ---
+    
+    
+            % Lista de siglas e abreviaturas (opcional)
+            % sintaxe: \item [sigla] Descrição da sigla
+    
+            %\begin{siglas}
+            %\item[ABNT] Absurdas Normas Técnicas
+            %\item[UFV] Universidade Federal de Viçosa
+            %\item[CRP] \emph{Campus} de Rio Paranaíba
+            %\end{siglas}
+    
+            % Lista de símbolos (opcional)
+            % sintaxe: \item [simbolo] Descrição do símbolo
+    
+            %\begin{simbolos}
+            %\item[$\infty$ ] Infinito
+            %\end{simbolos}
+    
+    
+            % inserir o sumario
+            \pdfbookmark[0]{\contentsname}{toc}
+            \tableofcontents*
+            \cleardoublepage
+            % ---
+    
+    
+    
+            % ----------------------------------------------------------
+            % ELEMENTOS TEXTUAIS
+            % ----------------------------------------------------------
+            \textual
+    
+    
+            \chapter{Introdução}\label{sec:introducao}
+            \label{sec:clausius}
+            A elaboração de um plano de estudos semestral é uma tarefa obrigatória para todos os estudantes de graduação da Universidade Federal de Viçosa (UFV) que se encontram no segundo período ou adiante em seu curso. Este plano costuma ser dividido em disciplinas obrigatórias e optativas. Para além de efetivar a solicitação de matrícula no registro escolar, o plano de estudos também representa o direcionamento acadêmico que o aluno deseja seguir e, portanto, demanda capacidade analítica e consciência sobre sua realidade e aspirações de curto e médio prazo. 
+    
+            O processo acadêmico na UFV é regulamentado pelo Regime Didático dos cursos de graduação, instituído pela Resolução CEPE/UFV Nº 30/2026 \citeonline{resolucaocepe2026}.             Conforme estabelecido nessa norma, o Plano de Estudos deve ser elaborado em conjunto com o Orientador Acadêmico, tomando como referência a matriz curricular sugerida no Projeto Pedagógico do curso (arts. 50 e 53). O §~2º do art.~53 veda a matrícula em período letivo regular com menos de doze ou mais de vinte e oito créditos, ao passo que o art.~55 faculta ao Coordenador do curso autorizar a redução ou o aumento desses limites mediante avaliação do desempenho acadêmico do estudante. O período de acerto de matrícula, regulamentado no art.~62, constitui a janela na qual o discente pode ajustar sua seleção de disciplinas conforme a disponibilidade de vagas.
+    
+            O plano de estudos construído pelo discente necessita da revisão de um professor-orientador, que efetiva a operação e, em alguns casos, fornece aconselhamento acadêmico baseado em sua experiência e observação do plano enviado pelo aluno. Após esse processo, o estudante deverá montar sua grade de horários e realizar alterações diretamente no Sistema de Apoio ao Ensino da UFV (SAPIENS) durante o período de acerto de matrícula.
+    
+            A elaboração de um plano de estudos semestral e de uma grade horária envolve a análise de múltiplas variáveis, tais como disciplinas disponíveis no semestre, pré-requisitos, previsão de formatura e conflitos de horários. A complexidade dessa decisão aumenta com a incorporação de variáveis adicionais, a exemplo das preferências de turnos e disponibilidade do próprio discente.
+    
+            Atualmente, as informações necessárias à tomada de decisão encontram-se distribuídas entre diferentes sistemas institucionais, inexistindo uma ferramenta que as centralize em um único ambiente. O sistema SAPIENS concentra parte dessas informações e possibilita modificações na grade horária. Contudo, suas funcionalidades de acerto de matrícula ficam disponíveis apenas em períodos restritos do calendário acadêmico. Além disso, a concorrência por vagas limitadas impõe um fluxo de solicitações ágil, reduzindo o tempo disponível para a análise aprofundada de alternativas e validação de consistências dentro do sistema.
+    
+            Os possíveis impactos da ausência de centralização das informações e de suporte à tomada de decisão dos discentes são diversos. Muitos alunos acabam subestimando ou superestimando o grau de dificuldade de determinadas disciplinas, o que pode resultar em planos de estudo desbalanceados. Essa falta de equilíbrio pode sobrecarregar o aluno, podendo levar ao abandono de disciplinas durante o segundo período do plano de estudos do SAPIENS, a pedidos de remoção de disciplinas, à queda no desempenho acadêmico, ao aumento da duração do curso e, em última instância, ao abandono do curso.
+    
+            \section{Objetivo geral}
+            Desenvolver um sistema \textit{web} para auxiliar a tomada de decisão dos estudantes do curso de Sistemas de Informação da Universidade Federal de Viçosa Campus Rio Paranaíba durante a elaboração do plano de estudos, por meio da visualização integrada de informações acadêmicas, da construção da grade horária e da análise do balanceamento semestral baseada em dados históricos.
+    
+            \section{Objetivos específicos}
+    
+            \begin{itemize}
+            \item Obter e organizar automaticamente dados relevantes das disciplinas ofertadas para utilização no sistema.
+            \item Disponibilizar uma visualização interativa da matriz curricular, permitindo a exploração das relações entre disciplinas.
+            \item Permitir a construção e análise da grade horária, evidenciando conflitos e restrições acadêmicas.
+            \item Fornecer recomendações e \textit{feedback} visual com base nos metadados das disciplinas e na composição do plano de estudos elaborado pelo discente.
+            \end{itemize}
+    
+            \chapter{Referencial Teórico}
+                O referencial teórico apresenta uma visão abrangente das estruturas acadêmicas da UFV, dos conceitos teóricos e das tecnologias utilizadas no desenvolvimento do GRADEON. Iniciando com a definição de disciplinas, plano de estudos e matriz curricular, é possível contextualizar o domínio do problema. Além da definição do próprio processo de matrícula, destacando os critérios estabelecidos para a alocação das disciplinas. Outros conceitos cruciais como restrições, \textit{timetabling} e \textit{web scraping} também serão introduzidos para trazer compreensão do funcionamento do \textit{software} em nível operacional. 
+    
+                \section{Disciplinas}
+                A disciplina, de acordo com o Regime Didático dos cursos de graduação da UFV \citeonline{resolucaocepe2026}, é definida como um conjunto de estudos e atividades correspondentes a um programa desenvolvido em um período letivo específico, com um número de horas previamente estabelecido. Dentro da Matriz Curricular de cada curso, as disciplinas são classificadas em três categorias distintas, cada uma com seu propósito:
+                \begin{itemize}
+                    \item Disciplinas Obrigatórias: Essenciais para o desenvolvimento das competências e habilidades profissionais dos estudantes, as disciplinas obrigatórias constituem a base fundamental do currículo do curso.
+                
+                    \item Disciplinas Optativas: Com o objetivo de complementar a formação na área de conhecimento do curso, as disciplinas optativas oferecem aos alunos a flexibilidade de escolher entre opções relacionadas ao seu campo de estudo.
+                
+                    \item Disciplinas Facultativas: Estas disciplinas, embora não façam parte da Matriz Curricular oficial do curso, representam oportunidades adicionais de aprendizado e aprofundamento em áreas diversas.
+                \end{itemize}
+                
+    Segundo a Resolução CEPE n\textordmasculine~01/2023
+\cite{resolucaocepe2023}, que estabeleceu o Regime Didático
+dos cursos de graduação da UFV à época, o sistema acadêmico
+é organizado em créditos e períodos letivos semestrais,
+sendo cada crédito equivalente a 15 horas de atividades
+didáticas. A carga horária total das disciplinas corresponde
+a múltiplos de 15 horas, com exceção das disciplinas de
+Tópicos Especiais. As disciplinas são classificadas em
+obrigatórias, optativas e facultativas, conforme sua
+participação na matriz curricular do curso.
+
+Al{\'e}m disso, a mesma resolu{\c{c}}{\~a}o estabelece que 
+as disciplinas podem ser interligadas por rela{\c{c}}{\~o}es 
+de pr{\'e}-requisitos ou correquisitos. Pr{\'e}-requisito 
+{\'e} a exig{\^e}ncia formal de conhecimento anterior para 
+inscri{\c{c}}{\~a}o em uma disciplina; correquisito {\'e} 
+a exig{\^e}ncia de conhecimento paralelo, em forma de 
+disciplina, para inscri{\c{c}}{\~a}o concomitante em outra.
+    
+    \section{Plano de estudos}
+                As diretrizes acadêmicas estabelecem um conjunto de regras e orientações que guiam a trajetória dos estudantes universitários na Universidade Federal de Viçosa. O plano de estudos, por sua vez, é um elemento central nesse percurso e sua elaboração é orientada pela matriz curricular sugerida no projeto pedagógico do curso, que serve como referência. A partir do segundo semestre, os estudantes que tenham cumprido com sucesso todas as disciplinas do primeiro período têm acesso à elaboração e revisão de seus planos de estudos. 
+                É importante destacar que, segundo o \citeonline{resolucaocepe2026}, a matrícula em disciplinas está estritamente vinculada ao plano. Somente as disciplinas constantes nesse plano podem ser cursadas. No entanto, o orientador acadêmico, em conjunto com o estudante, pode definir uma lista de disciplinas alternativas no plano de estudos, que podem ser incluídas durante o período de acerto de matrícula.
+                
+    \section{Matriz curricular}
+    O Art.~35 do Regime Did{\'a}tico dos cursos de gradua{\c{c}}{\~a}o da UFV \citeonline{resolucaocepe2026} define a Matriz Curricular como a distribui{\c{c}}{\~a}o hierarquizada das disciplinas de cada curso, elaborada pela Comiss{\~a}o Coordenadora e aprovada pela C{\^a}mara de Acompanhamento Pedag{\'o}gico, ap{\'o}s an{\'a}lise na C{\^a}mara de Ensino. A matriz deve ser integralmente cumprida pelo estudante e se constitui na representa{\c{c}}{\~a}o pr{\'a}tica do projeto pedag{\'o}gico do curso, sendo a aprova{\c{c}}{\~a}o em todas as suas disciplinas requisito para a obten{\c{c}}{\~a}o do diploma de gradua{\c{c}}{\~a}o. 
+                \section{Processo de matrícula} 
+                O processamento das matrículas dos estudantes segue um conjunto de critérios e prioridades bem definidos. Primeiramente, o plano de estudos do estudante é considerado, respeitando rigorosamente os pré-requisitos e co-requisitos das disciplinas. Este é o ponto de partida para a matrícula. Segundo o \citeonline{resolucaocepe2026}, a ordem de prioridade na alocação das disciplinas, prevista no art.~61 do Regime Didático, é a seguinte:
+
+            \begin{enumerate}
+                \item Reserva de vaga em disciplinas obrigatórias do curso, de acordo com a matriz curricular: a alocação prioriza as disciplinas obrigatórias previstas no percurso do estudante, conforme a distribuição hierárquica da matriz.
+
+                \item Ter o estudante integralizado, no mínimo, 80\% (oitenta por cento) da carga horária do curso: discentes nessa condição, próximos da conclusão, têm prioridade na matrícula para garantir o acesso às disciplinas necessárias para a graduação.
+
+                \item Coeficiente de rendimento acumulado do estudante: o desempenho acadêmico do estudante também é levado em consideração. Aqueles com melhor desempenho podem ter prioridade na escolha de disciplinas.
+
+                \item Ser a disciplina obrigatória para o estudante: componentes curriculares obrigatórios no plano do discente recebem prioridade sobre os demais na matrícula.
+            \end{enumerate}
+
+            Adicionalmente, o parágrafo único do art.~61 estabelece que, observados esses critérios, a disciplina pendente constante do conjunto solicitado para matrícula terá prioridade sobre as demais no semestre em que estiver sendo oferecida.
+    
+            É importante notar que, após o processamento inicial da matrícula, os estudantes têm a oportunidade de fazer ajustes. Isso inclui a adição ou exclusão de disciplinas e mudança de turma. No entanto, para estudantes cujo plano de estudos foi elaborado pelo orientador acadêmico, a inclusão de disciplinas que não constam na lista alternativa do SAPIENS é limitada devido a restrições regimentais.
+    
+            Após o período de ajuste de matrícula, se um estudante ainda estiver matriculado em menos de 12 créditos em disciplinas, todas as disciplinas serão excluídas, restando o segundo período de ajuste de matrícula para a inclusão de novas disciplinas.             Ressalva-se que o Coordenador do curso pode autorizar a redução do limite mínimo de créditos, conforme previsto no art.~55 do Regime Didático dos cursos de graduação da UFV \citeonline{resolucaocepe2026}, com base no desempenho acadêmico do estudante. Além disso, ao final da primeira semana de aula, os estudantes têm a possibilidade de fazer alterações em sua matrícula, desde que haja disponibilidade de vagas e seguindo os critérios mencionados anteriormente. Esses processos garantem que os estudantes tenham acesso às disciplinas necessárias para seu curso, considerando suas necessidades acadêmicas e o funcionamento da instituição.
+                
+                \section{Restrições}
+                Todas as grades possuem restrições que se sobrepõem e causam problemas combinatórios. Em seu texto, \citeonline{petrovick2004} argumentam que existem 2 classes de restrições: as \textit{hard}, que causam inviabilidade na grade de horário, caso sejam violadas; e as \textit{soft}, que embora não causem inviabilização, são preferências do indivíduo.\footnote{Traduzido pelo autor} 
+                
+                \begin{citacao}    
+            As restrições \textit{soft} são restrições desejáveis, porém não são essenciais, e há a minimização até um nível aceitável, que varia de acordo com a quantidade de elementos disponíveis enquanto as \textit{hard} devem ser essencialmente satisfeitas para a criação de um Timetabling satisfatível \cite{borges2003}
+                \end{citacao}
+    
+                No regime didático, identifica-se uma série de restrições relativas ao plano de estudos, dentre as quais se destacam duas restrições pertinentes a esta proposta. A primeira refere-se aos limites de carga horária, que impedem a matrícula em menos de 12 ou mais de 28 créditos semanais em períodos regulares, ressalvadas exceções regimentais. A segunda é a restrição de encadeamento, que exige a aprovação prévia em componentes definidos como pré-requisitos para a liberação de disciplinas a jusante na matriz curricular.
+                
+            \section{\textit{Timetabling}}
+    
+            O \textit{timetabling} é definido por \citeonline{petrovick2004} como um problema de agendamento, referindo-se a qualquer cenário que demande a combinação de múltiplos eventos em intervalos temporais específicos. Embora seja amplamente estudado na área da educação, esse problema computacional também emerge em domínios como logística de transporte público e escala de profissionais de saúde.             No contexto educacional, o desafio consiste em associar salas de aula, docentes e estudantes a períodos letivos, de modo a evitar conflitos de horários e satisfazer as restrições da instituição. Segundo \citeonline{schaerf2022}, a problematização subdivide-se em três categorias clássicas:
+            
+            \begin{itemize}
+            \item \textit{School Timetabling} (Horário Escolar): programação de nível básico voltada ao ensino fundamental ou médio, cujo objetivo principal é evitar que um professor ou turma seja alocado para duas aulas simultâneas;
+            \item \textit{Course Timetabling} (Horário do Curso): escala típica do ensino universitário que busca alocar as disciplinas ofertadas de modo a minimizar conflitos de horário para estudantes matriculados em um mesmo período letivo;
+            \item \textit{Examination Timetabling} (Agendamento de Exames): programação temporal de avaliações que busca evitar a sobreposição de exames para estudantes que compartilham disciplinas comuns.
+            \end{itemize}
+    
+            \section{\textit{Timetabling} interativo}
+    
+                Existem diversos modelos matemáticos voltados à geração de grades de horários viáveis. Abordagens metaheurísticas (como Algoritmos Genéticos, Busca Tabu e \textit{Simulated Annealing}) recebem um conjunto de restrições operacionais e geram soluções satisfatórias por meio de buscas iterativas no espaço de soluções \cite{schaerf1999}.
+                
+                Com o avanço da capacidade computacional, a literatura científica passou a priorizar não apenas a viabilidade matemática das grades, mas a qualidade das soluções produzidas, avaliada pela redução de janelas ociosas nos horários dos discentes e pela minimização de violações de restrições de preferências individuais \cite{schaerf1999}. Nesse cenário, estratégias híbridas que combinam algoritmos automáticos com a intervenção direta de usuários têm sido propostas para refinar a tomada de decisão \cite{schaerf1999,mullerbartak2001}.
+    
+                \begin{citacao}
+                Considerando que os métodos mencionados apresentam limitações operacionais individuais, sua integração híbrida pode mitigar essas fragilidades. Esse método combinado demonstra potencial para a geração de soluções mais eficientes em relação às soluções obtidas isoladamente por cada método. \footnote{Traduzido pelo autor.} \cite{babaei2014}
+                \end{citacao}
+    
+                De acordo com \citeonline{schaerf1999}, a automação integral do \textit{timetabling} universitário é complexa devido à dificuldade de formalizar matematicamente todas as variáveis que qualificam uma grade de horários como mais adequada para o estudante. A participação humana ativa no fluxo de montagem permite guiar a busca heurística em direções subjetivas que seriam ignoradas pelo processamento puramente automatizado.
+                \begin{citacao}
+                Pelas razões acima, a maioria dos sistemas permite ao usuário pelo menos ajustar manualmente a
+                saída final. Alguns sistemas, no entanto, requerem uma intervenção humana muito maior, de modo que
+                nós os chamamos de sistemas de timetabling interativos (ou semiautomáticos). \footnote{Traduzido pelo autor.} \cite{schaerf1999}
+                \end{citacao}
+    
+    
+            \section{Análise Exploratória de Dados}
+    
+            Com o objetivo de apoiar o planejamento acadêmico discente, a Análise Exploratória de Dados (AED) associa técnicas estatísticas básicas a representações visuais interativas. Conforme destaca \citeonline{morgenthaler2009}, a AED caracteriza-se pela flexibilidade investigativa, permitindo a exploração dos dados sem a necessidade de formulação de hipóteses estatísticas rígidas e formais. No contexto curricular, essa flexibilidade viabiliza que o usuário investigue progressivamente a matriz de disciplinas e detecte inconsistências ou agrupamentos de dificuldade com base na manipulação direta da grade.
+    
+            A representação visual dos dados é o mecanismo que torna perceptíveis padrões de esforço curricular e incompatibilidades de horários que seriam de difícil identificação em tabelas textuais isoladas. Ao traduzir taxas numéricas de insucesso acadêmico em colorações de alerta e dispor os blocos de aula em um cronograma bidimensional, a visualização gráfica reduz a sobrecarga de memória de trabalho do usuário. No GRADEON, essa abordagem é integrada diretamente à interface, de modo que a AED atua como a interface de controle do discente, permitindo simular cenários de matrícula e obter retorno imediato sobre o balanceamento resultante.
+    
+    
+            \chapter{Trabalhos Relacionados}
+                
+            Dentre os artigos que se propõem a apresentar soluções para o problema da escolha de disciplinas de cursos de graduação, há alguns trabalhos científicos que se destacam pela similaridade do objeto de estudo (escolha de matérias de graduação) ou do próprio desenvolvimento da solução no formato de um \textit{software}.
+    
+            O trabalho de \citeonline{lamego2021} propõe o desenvolvimento de um Sistema de Recomendação (SR) para apoiar a seleção de disciplinas optativas na Universidade de Brasília (UnB). Naquela instituição, a estrutura curricular exige a escolha de um volume considerável de matérias eletivas de múltiplos departamentos. Essa necessidade de escolher disciplinas optativas fora do núcleo do curso motiva a proposta do sistema.
+    
+            Como fundamentação da problemática, o autor analisa a usabilidade da plataforma Matrícula \textit{Web} (cujo fluxo operacional assemelha-se ao acerto de matrícula do sistema SAPIENS da UFV) e utiliza entrevistas qualitativas com discentes para categorizar as dificuldades encontradas no processo de escolha de matérias. O SR implementado opera sob duas abordagens: filtragem colaborativa baseada no usuário, que agrupa estudantes com perfis de interesse semelhantes, e filtragem baseada em itens, que mapeia afinidades temáticas das disciplinas.
+    
+            Embora ambas as ferramentas busquem mediar a seleção curricular, seus escopos distinguem-se metodologicamente.         Em vez de restringir-se a recomendar disciplinas eletivas com base no perfil de interesse individual do estudante, o GRADEON abrange a totalidade do percurso acadêmico (obrigatórias e eletivas) a partir do segundo período letivo, integrando a validação de pré-requisitos e a carga de esforço da grade.
+    
+            A Tabela \ref{tab:comparacao_sr} sintetiza as diferenças operacionais entre as duas aplicações.
+    
+            \begin{table}[ht]
+            \begin{center}
+            \begin{tabular}{|c|c|c|}
+            \hline
+            \multicolumn{1}{|l|}{}                                                                                           & GRADEON & \multicolumn{1}{l|}{SR da UNB} \\ \hline
+            \begin{tabular}[c]{@{}c@{}}Recomendação de disciplinas\\ optativas\end{tabular}                                  & SIM     & SIM                            \\ \hline
+            \begin{tabular}[c]{@{}c@{}}Recomendação de disciplinas \\ obrigatórias\end{tabular}                              & SIM     & SIM                            \\ \hline
+            \begin{tabular}[c]{@{}c@{}}Recomendação de disciplinas baseada em\\ gostos e interesses pessoais\end{tabular}    & NÃO     & SIM                            \\ \hline
+            \begin{tabular}[c]{@{}c@{}}Recomendação de disciplinas baseada\\ na dificuldade da grade curricular\end{tabular} & SIM     & NÃO                            \\ \hline
+            \begin{tabular}[c]{@{}c@{}}Recomendação de disciplinas utilizando\\ uma base de dados de alunos\end{tabular}     & SIM     & SIM                            \\ \hline
+            \begin{tabular}[c]{@{}c@{}}Recomendação de disciplinas baseada\\ na grade de horários\end{tabular}               & SIM     & NÃO                               \\ \hline
+            \end{tabular}
+            \caption{Comparação entre GRADEON e SR da UNB}
+            \label{tab:comparacao_sr}
+            \end{center}
+            \end{table}
+    
+            O sistema Tantum, proposto por \citeonline{pacheco2018}, visa mitigar a fragmentação de informações acadêmicas na Universidade Federal de São Carlos (UFSCar) por meio da centralização de dados curriculares em um único repositório. Contudo, enquanto o Tantum destina-se ao planejamento de longo prazo para redistribuir disciplinas visando à estimativa de formatura global, a arquitetura proposta neste trabalho concentra-se no planejamento operacional de curto prazo, auxiliando na composição da grade do semestre imediatamente subsequente.
+    
+            Para a geração de soluções, o Tantum emprega Programação por Restrições (\textit{Constraint Programming}). O usuário insere restrições prévias e o sistema computa uma grade de horários de forma totalmente automatizada. Esse método reduz o esforço operacional de agendamento a cada semestre, mas limita a flexibilidade do aluno, que perde a agência direta para ajustar componentes diante de imprevistos ou prioridades pessoais não modeladas.
+    
+            Em contrapartida, a interface interativa do GRADEON transfere a etapa de resolução de conflitos e alocação de turmas para o discente, fornecendo suporte por meio de regras visuais reativas. Essa abordagem exige maior envolvimento inicial do estudante durante a montagem, mas assegura adaptabilidade às necessidades dinâmicas da rotina acadêmica individual. A diferença central entre os sistemas reside, portanto, no equilíbrio entre o nível de automação do algoritmo e o grau de controle de interação preservado pelo usuário.
+    
+            O sistema HoráriosUFCG, apresentado por \citeonline{ferrao2023}, resolve a fragmentação na Universidade Federal de Campina Grande (UFCG), cujos fluxos de matrícula assemelham-se aos descritos no contexto da UFV. A principal diferença reside na arquitetura de ingestão de dados. O HoráriosUFCG exige que o usuário extraia manualmente um arquivo em formato PDF com os horários de turmas a partir do sistema institucional e envie na aplicação.
+    
+            Embora essa estratégia elimine custos de infraestrutura de rede para o servidor da aplicação, ela transfere a carga de sincronização e exportação para o discente. No GRADEON, optou-se pela raspagem centralizada automatizada (\textit{web scraping}) no servidor da instituição, disponibilizando os dados estruturados de forma pré-carregada. Essa escolha de projeto melhora a usabilidade, permitindo que a interação do usuário ocorra inteiramente dentro de um único ambiente digital, sem etapas intermediárias de manipulação de arquivos locais.
+    
+            A Tabela 2 contrasta as abordagens arquiteturais do GRADEON e do HoráriosUFCG.
+    
+            \begin{table}[ht]
+            \begin{center}
+            \label{tab:comparacao_horariosufcg}
+            \begin{tabular}{|>{\centering\arraybackslash}p{0.32\linewidth}|>{\centering\arraybackslash}p{0.25\linewidth}|>{\centering\arraybackslash}p{0.33\linewidth}|}
+            \hline
+            - & GRADEON & HoráriosUFCG \\
+            \hline
+            Obtenção de dados das disciplinas & Web Scraping & Importação de arquivo personalizado \\
+            \hline
+            Biblioteca utilizada no desenvolvimento & React & React \\
+            \hline
+            Identificação de conflitos e horários & Destaque visual & Não informado \\
+            \hline
+            Integração com sistemas acadêmicos & Não possui & Integrado ao sistema da UFCG \\
+            \hline
+            Sistema de recomendações & Possui & Não possui \\
+            \hline
+            
+            \end{tabular}
+            \caption{Comparação arquitetural entre GRADEON e HoráriosUFCG}
+            \end{center}
+            \end{table}
+    
+            Por fim, \citeonline{madaloz2023} apresenta um aplicativo integrador desenvolvido para a Universidade Federal de Santa Catarina (UFSC) sob o paradigma \textit{mobile-first}. A proposta centraliza diversas informações cotidianas, como notas acadêmicas, notícias locais e cardápio de serviços integrados. O autor justifica a escolha pelo ambiente móvel com base no padrão de uso rápido e fragmentado das consultas diárias.
+    
+            No GRADEON, contudo, a especificação técnica priorizou o ambiente \textit{desktop}. Esta decisão de arquitetura é sustentada pelas demandas cognitivas e interativas das funcionalidades centrais do sistema. A exploração simultânea de uma matriz de disciplinas bidimensional complexa, a manipulação de horários via arrastar e soltar e a visualização de balizadores numéricos de espaço de esforço exigem uma área de exibição expandida. Estudos de usabilidade de interfaces ricas de dados, como os discutidos por \citeonline{petrovick2004}, apontam que a eficiência na manipulação e comparação de estruturas com alta densidade de informação é otimizada em ambientes horizontais de tela grande, justificando a adoção do formato para computadores pessoais nesta fase. 
+    
+            O método utilizado para obter as informações do cardápio é o \textit{web scraping}, o mesmo que está presente na extração das informações da página \textit{web} do registro escolar da UFV. Este método contribui para mitigar um dos principais problemas enfrentados pelos aplicativos de instituições de ensino, que é a falta de informações atualizadas. 
+    
+            A escolha de desenvolver uma solução \textit{mobile first}, ou seja, criação e otimização de um aplicativo ou site para dispositivos móveis é defendida pelo autor por conta da praticidade que esse tipo de consulta necessita. No GRADEON, a decisão de desenvolver uma aplicação \textit{web} voltada para \textit{desktop} é justificada pela natureza das funcionalidades que, em vez da consulta, atuam na montagem, visualização e exploração de informações. Nesses casos, para obter ganhos em produtividade e usabilidade, essas tarefas precisam ocorrer em telas maiores e dispositivos que possuam recursos computacionais suficientes.
+                
+            \label{sec:TrabRel}
+            \chapter{Metodologia}\label{sec:metodos}
+    
+            Este capítulo descreve o conjunto de procedimentos adotados para o desenvolvimento do GRADEON, desde a análise de requisitos e planejamento até a implementação dos componentes de tratamento e visualização de dados. Inicialmente, apresenta-se o levantamento de requisitos funcionais e não funcionais, seguido pela descrição da arquitetura do sistema, do pipeline de coleta e integração de dados, da prototipação das interfaces e da formulação do modelo heurístico de balanceamento acadêmico.
+    
+            \section{Análise de requisitos e planejamento}
+            A análise de requisitos iniciou-se com um estudo detalhado dos processos atuais de matrícula nas disciplinas, planejamento e elaboração de planos de estudo. Por meio de observação direta e análise dos sistemas existentes (SAPIENS, página \textit{web} dos cursos e sistema do registro escolar), foram identificados os pontos críticos que afetam a experiência dos usuários durante o planejamento acadêmico.
+    
+            O processo de levantamento de requisitos concentrou-se em três aspectos fundamentais: o fluxo de informações entre os diferentes sistemas, as necessidades específicas dos discentes durante o período de matrícula, e as restrições técnicas e acadêmicas que precisam ser consideradas no desenvolvimento da solução. Dessa forma, foi possível identificar não apenas as funcionalidades, mas também compreender como estas deverão se integrar para criar a experiência de planejamento acadêmico.
+    
+            Para compreender o fluxo de informações entre sistemas, simulações exploratórias do processo de construção de plano de estudos foram conduzidas, revelando pontos positivos e oportunidades de melhoria. Esta análise identificou desafios significativos relacionados à transição fragmentada entre diferentes plataformas, evidenciando a necessidade de uma solução que centralize os dados de forma integrada.
+    
+            O processo tradicional se inicia com a consulta à matriz curricular disponível no \href{https://sin.crp.ufv.br/matriz-curricular/}{site do curso de sistemas}, etapa fundamental que permite aos discentes explorar as possibilidades de disciplinas e planejar sua trajetória acadêmica, tanto no curto quanto no médio prazo. Em seguida, os discentes constroem roteiros próprios de grade curricular cuja viabilidade será posteriormente verificada na seção de horários de aula na \href{https://res.crp.ufv.br/}{página do registro escolar}. Finalmente, após ambas as consultas e diálogo com o professor orientador, as operações serão efetivadas no \href{https://sapiens.dti.ufv.br/}{SAPIENS} conforme detalhado na Seção 2.4.
+    
+            A partir dessa análise de fluxos e observações de uso, os requisitos do sistema foram consolidados e estruturados em funcionais e não funcionais. O detalhamento desses requisitos e a descrição de como foram endereçados são apresentados no Capítulo~\ref{sec:resultados}, como parte dos resultados do desenvolvimento.
+    
+            \section{Arquitetura e configuração do ambiente}
+    
+            \subsection{Arquitetura baseada no cliente (\textit{front-end})}
+            O GRADEON foi projetado para operar inteiramente no navegador do usuário, sem depender de um servidor de \textit{back-end} próprio ou mesmo banco de dados. A adoção de uma arquitetura focada exclusivamente no cliente eliminou a necessidade de manter uma infraestrutura de servidor própria, tornando a implantação da aplicação mais simples. Como os dados das disciplinas já estão disponíveis localmente no projeto, também não há necessidade de um banco de dados intermediário para repassar essas informações, o que também elimina o tempo de espera de respostas de rede e torna o sistema mais rápido.
+    
+            \subsection{Coleta de dados}
+
+A base de dados do GRADEON foi construída a partir de três fontes públicas e independentes, sem o uso de sistemas administrativos internos da UFV:
+\begin{itemize}
+    \item \textbf{\href{https://catalogo.ufv.br}{Catálogo da UFV}}: fonte dos dados estruturais da matriz curricular, como disciplinas, períodos de oferta recomendados e pré-requisitos, extraídos via \textit{web scraping};
+    \item \textbf{\href{https://res.crp.ufv.br}{Registro Escolar}}: fonte das turmas ofertadas no semestre, com seus respectivos horários e docentes, também acessada por \textit{web scraping};
+    \item \textbf{\href{https://dados.ufv.br/}{Portal de Dados Abertos da UFV}}: fonte do histórico de estudantes matriculados, reprovações e abandonos, fornecida em formato CSV.
+\end{itemize}
+
+Cada fonte contribui, portanto, com uma natureza distinta de informação: a estrutura curricular vem do catálogo, a oferta semestral vem do Registro Escolar e o histórico de desempenho vem do Portal de Dados Abertos.
+    
+            \subsection{Tratamento e integração dos dados}
+    
+            Para montar o plano de estudos inteligente, o sistema cruza duas naturezas de dados: os dados estruturais das disciplinas (códigos, horários e pré-requisitos) e os dados históricos de insucesso acadêmico (quantidade absoluta de reprovações e abandonos).
+    
+            Como as fontes de dados possuem naturezas incompatíveis (uma sendo uma estrutura JSON gerada dinamicamente pelo \textit{scraper} \textit{web} e a outra um arquivo CSV com 481 mil registros históricos acumulados na última década), foi necessário implementar um roteiro de padronização estruturado em três etapas:
+    
+            \begin{enumerate}
+                \item \textbf{Normalização das chaves primárias:} O sistema realiza um mapeamento (\textit{parsing}) do arquivo CSV e aplica expressões regulares para alinhar a formatação dos códigos das disciplinas de ambas as fontes, permitindo o pareamento dos registros.
+                \item \textbf{Agregação temporal dos dados:} Um algoritmo de tratamento unificado percorre sequencialmente as linhas do arquivo CSV, extraindo as colunas \texttt{NumEstudantes}, \texttt{Reprovacoes} e \texttt{Abandonos}. Antes da acumulação, o código da disciplina é normalizado com remoção de espaços em branco (por exemplo, \texttt{"MAP 199"} é convertido para \texttt{"MAP199"}) para alinhar a chave primária. Os valores de cada linha são somados a um mapa indexado pelo código da disciplina, acumulando o total geral de matrículas $M$, o total de reprovações $R$ e o total de abandonos $A$. Ao final da leitura, calcula-se a taxa histórica de insucesso acadêmico $T$, definida como a proporção de estudantes reprovados ou que abandonaram a disciplina em relação ao total de estudantes matriculados no período analisado, por meio da equação:
+                \begin{equation}
+                    T = \frac{R + A}{M} \times 100
+                \end{equation}
+                O resultado é arredondado para uma casa decimal por meio de \texttt{\textit{Number(taxa.toFixed(1))}}. Componentes sem registros históricos recebem o valor \texttt{\textit{null}}.
+                \item \textbf{Injeção e tipagem dos dados cruzados:} A taxa de insucesso calculada é incorporada ao objeto JSON central e convertida em interfaces estritas do \textit{TypeScript}. Esse tratamento garante a integridade dos dados e impede propriedades vazias (\textit{undefined}) na camada visual.
+            \end{enumerate}
+
+            Optou-se por incluir os índices de abandono no numerador da fração (Equação 4.1), pois estudantes que desistem antes do encerramento do período letivo também não concluem a disciplina, compondo, junto às reprovações, o conceito de insucesso acadêmico adotado neste trabalho. A inclusão dos abandonos evita que tais disciplinas sejam subestimadas pela métrica e distorçam a recomendação de balanceamento semanal.
+    
+            \subsection{Tecnologias de interface e desenvolvimento}
+            A interface gráfica foi desenvolvida usando a biblioteca \textit{React.js} e a linguagem \textit{TypeScript}. A utilização do \textit{React} permite atualizações parciais da interface, reduzindo renderizações desnecessárias durante a interação do usuário. Dessa forma, operações como o arraste de disciplinas para a disposição temporal ocorrem sem o recarregamento completo da página, contribuindo para uma navegação mais contínua e responsiva.
+    
+            Junto a isso, o \textit{TypeScript} foi utilizado para adicionar tipagem estática ao \textit{JavaScript}, realizando verificações estáticas de tipos durante o desenvolvimento e reduzindo a ocorrência de erros relacionados à manipulação incorreta de dados. A linguagem assegura a consistência dos dados utilizados pela aplicação, identificando inconsistências antes da execução do código no navegador. Esse processo previne falhas comuns, a exemplo de tentar acessar propriedades inexistentes de um objeto de disciplina que não tenha sido corretamente carregado a partir do arquivo de dados.
+    
+            \subsection{Ambiente de desenvolvimento}
+            Para rodar e compilar o projeto localmente, optou-se pelo \textit{bundler} Vite. Ele é significativamente mais leve e rápido que os empacotadores tradicionais e permite que qualquer alteração feita no código seja refletida quase instantaneamente na tela, facilitando os testes de \textit{design} e os ajustes de interface. O gerenciamento de pacotes do projeto é feito pelo \texttt{npm}, e o controle de versão do código utiliza o \texttt{git}, permitindo acompanhar o histórico de modificações da aplicação no repositório do projeto. 
+    
+            No que diz respeito à organização interna, o código do GRADEON procura manter a lógica de tratamento de dados separada dos componentes que desenham a tela. Dessa forma, as funções que filtram e calculam a carga horária ficam isoladas em arquivos de utilitários, de modo que os componentes visuais em \textit{React} apenas recebem a informação pronta para exibir. Essa separação deixa o código mais limpo e facilita a manutenção do sistema no futuro.
+    
+            \section{Armazenamento temporário de dados}
+            Para evitar que o aluno perca seu planejamento ao recarregar a página acidentalmente, o sistema utiliza o recurso de \textit{sessionStorage} do navegador. Ao contrário de um banco de dados tradicional, essa ferramenta salva as disciplinas escolhidas de forma temporária apenas enquanto a aba estiver aberta. Assim que o usuário fecha o navegador, os dados do plano de estudos são descartados automaticamente. 
+    
+            Essa abordagem foi escolhida por ser leve e prática: ela dispensa a criação de contas de usuário ou sistemas complexos de \textit{login}, mantendo total foco na privacidade do estudante, já que nenhuma informação pessoal ou acadêmica é enviada ou mantida em servidores externos após o uso do aplicativo. O sistema não possui qualquer mecanismo de autenticação ou personalização de perfil: a visualização da matriz curricular, dos horários e das recomendações é idêntica para todos os usuários, variando apenas conforme as disciplinas selecionadas durante a sessão.
+            \section{Prototipação das interfaces}
+    
+            Antes da implementação, foram elaborados protótipos visuais (\textit{wireframes}) para orientar as decisões de projeto. Ambos foram construídos na ferramenta de construção de diagramas \footnote{\url{https://app.diagrams.net}}, escolhida por ser gratuita, executável diretamente no navegador e adequada tanto à representação esquemática de cartões e de suas relações de dependência quanto à composição do arranjo da interface antes da codificação. A Figura~\ref{fig:matriz} ilustra o núcleo da proposta: cartões de disciplinas organizados por período letivo. A Figura~\ref{fig:cronograma} expande esse conceito para o próximo estado, no qual o explorador da matriz curricular já foi utilizado para seleção de disciplinas e a grade semanal de horários permite ao estudante arrastar cartões de disciplinas selecionadas diretamente para o cronograma semanal.
+    
+\begin{figure}[ht]
+    \centering
+    \caption{Representação da matriz curricular de 2026 na interface do GRADEON}
+    \label{fig:matriz}
+    \includegraphics[width=0.9\textwidth]{images/explorador_cronograma_estatisticas.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \caption{Interface do GRADEON para seleção de turmas e composição da grade semanal de horários}
+    \label{fig:cronograma}
+    \includegraphics[width=0.9\textwidth]{images/explorador_cronograma_estatisticas_grade.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Durante o desenvolvimento, verificou-se que a disposição proposta no protótipo apresentava limitações de legibilidade. A matriz curricular contém aproximadamente 42 disciplinas distribuídas em 8 períodos (38 obrigatórias e 4 optativas a depender da carga horária de cada uma), e a exibição simultânea de todos esses componentes ao lado da grade semanal de horários comprometia a leitura dos cartões e a usabilidade da interação de arrastar e soltar. Em decorrência dessa limitação, a arquitetura da interface foi reestruturada em duas telas distintas: a primeira dedicada à exploração e seleção das disciplinas, e a segunda voltada à construção do cronograma semanal. Nessa segunda tela, são apresentadas apenas as turmas das disciplinas previamente selecionadas, agrupadas por seção de horários, o que reduz a densidade visual e permite a concentração na comparação e alocação de horários. Essa evolução entre o protótipo e a interface final é discutida nos resultados apresentados no Capítulo~\ref{sec:resultados}. Ressalta-se que, desde então, a matriz curricular foi revisada. O catálogo atualmente vigente é o de 2026.
+    
+            \section{Área de estatísticas e recomendações}
+
+A aplicação fornece três categorias de retorno para auxiliar o discente na elaboração de seu plano de estudos semestral. A primeira categoria contempla as regras de domínio da instituição, abrangendo aspectos como o limite de créditos estabelecido pelo regime didático e as relações de dependência entre componentes curriculares. A identificação de possíveis incompatibilidades com essas regras é sinalizada visualmente ao estudante, orientando-o a verificar suas condições acadêmicas ou consultar a coordenação do curso, sem que haja bloqueio automático da seleção.
+
+A adoção de uma abordagem consultiva, em vez de restritiva, constitui uma decisão arquitetural fundamentada na natureza exploratória da ferramenta. O GRADEON foi concebido como um sistema de apoio à decisão, cuja finalidade consiste em permitir a simulação de cenários, calcular métricas de esforço acadêmico e apresentar informações estruturais e estatísticas que subsidiem o planejamento semestral. Não compete à aplicação substituir o julgamento do estudante ou os mecanismos institucionais responsáveis pela autorização e efetivação da matrícula.
+
+Sob a perspectiva técnica, a implementação de bloqueios baseados em pré-requisitos exigiria a manutenção de registros individualizados das trajetórias acadêmicas dos usuários, incluindo as disciplinas cursadas, os respectivos períodos letivos e os resultados obtidos. A obtenção dessas informações dependeria da integração com os sistemas acadêmicos institucionais ou da inserção manual dos dados pelo próprio estudante.
+
+Na ausência dessa integração, o usuário precisaria reconstruir seu histórico acadêmico antes de iniciar a elaboração do plano de estudos, informando as disciplinas cursadas, suas respectivas situações de aprovação ou reprovação e outras ocorrências relevantes. Além de ampliar as responsabilidades de armazenamento, processamento e manutenção de dados da aplicação, essa alternativa introduziria uma etapa obrigatória de configuração e atualização periódica, aumentando o esforço exigido do usuário e comprometendo a proposta de uma ferramenta voltada à consulta e à experimentação de cenários curriculares.
+
+Essa decisão também está associada ao modelo de dados adotado na arquitetura do GRADEON. A aplicação utiliza indicadores históricos agregados por disciplina, obtidos a partir dos resultados acadêmicos de um conjunto de estudantes, sem manter registros individualizados de aprovação, reprovação ou progressão curricular. Dessa maneira, as trajetórias acadêmicas são consideradas sob uma perspectiva coletiva, na qual os resultados históricos contribuem para caracterizar o comportamento das disciplinas, independentemente do perfil particular de cada usuário.
+
+Essa estrutura estabelece uma referência estatística comum para a avaliação dos planos de estudos, utilizando as disciplinas selecionadas como parâmetros das simulações. Mantidas a mesma versão dos dados e as mesmas entradas, os resultados são produzidos segundo critérios compartilhados de processamento e cálculo, preservando o caráter determinístico da aplicação. A incorporação de históricos acadêmicos individuais exigiria alterações substanciais nesse modelo, tanto na estrutura de armazenamento quanto na lógica de avaliação das configurações curriculares.
+
+Além das implicações técnicas, a adoção de bloqueios automáticos poderia desconsiderar particularidades das trajetórias acadêmicas. Embora os pré-requisitos estabeleçam uma sequência formal de progressão curricular, sua aplicação pode estar sujeita a excepcionalidades previstas nos regulamentos institucionais ou autorizadas pelas instâncias acadêmicas competentes. Entre as situações que podem modificar as condições de elegibilidade do estudante, destacam-se as autorizações excepcionais para quebra de requisitos, as provas de suficiência e o aproveitamento de estudos, observadas as disposições institucionais aplicáveis.
+
+Um mecanismo fundamentado exclusivamente na verificação automática das dependências curriculares poderia, portanto, interpretar determinadas condições como impedimentos definitivos, mesmo quando existissem alternativas administrativas para a realização das disciplinas. Essa limitação comprometeria a representação das possibilidades acadêmicas disponíveis ao estudante e atribuiria à aplicação responsabilidades que extrapolam seu escopo.
+
+A liberdade de composição também desempenha um papel relevante no planejamento de períodos letivos futuros. O estudante pode utilizar o GRADEON para investigar possibilidades de antecipação ou adiamento de disciplinas, comparar diferentes distribuições de carga acadêmica e analisar as repercussões dessas escolhas ao longo do curso. Condicionar a construção desses cenários à situação acadêmica atual do usuário restringiria a exploração de configurações hipotéticas cuja finalidade consiste justamente em avaliar alternativas de progressão curricular.
+
+Nesse sentido, é necessário distinguir a simulação de um plano de estudos da autorização institucional para sua execução. A apresentação de determinada configuração curricular pelo GRADEON não implica que o estudante esteja apto a efetivar a matrícula em todas as disciplinas selecionadas. Da mesma forma, a existência de uma relação de dependência curricular não permite concluir, isoladamente, pela inviabilidade definitiva de sua realização. A verificação do cumprimento dos requisitos, a interpretação dos regulamentos e a análise de situações excepcionais permanecem sob responsabilidade das instâncias acadêmicas competentes.
+
+Essa delimitação é coerente com o escopo do projeto, definido como uma ferramenta de visualização para auxílio na escolha do plano de estudos dos alunos do curso de Sistemas de Informação da Universidade Federal de Viçosa (UFV), Campus Rio Paranaíba. A transformação do GRADEON em um mecanismo de validação individual de matrículas representaria, portanto, não apenas a incorporação de uma funcionalidade adicional, mas uma alteração significativa de seu propósito, de suas responsabilidades e dos requisitos técnicos necessários à sua operação.
+
+A segunda categoria trata dos conflitos de horários, caracterizados pela sobreposição de blocos de aula em um mesmo intervalo semanal. Diferentemente dos pré-requisitos, que dizem respeito às condições de elegibilidade acadêmica individual, a sobreposição de horários constitui uma incompatibilidade operacional diretamente verificável a partir dos dados disponíveis na aplicação.
+
+Considerando que atividades acadêmicas que exigem a presença simultânea do estudante em locais ou turmas distintos não podem ser realizadas conjuntamente nas condições representadas pela grade, os conflitos de horários constituem a única restrição aplicada de maneira impeditiva pelo GRADEON. A identificação dessas colisões permite que o estudante reorganize seu planejamento de forma autônoma, buscando configurações temporalmente compatíveis.
+
+Essa distinção estabelece dois níveis complementares de avaliação: a viabilidade operacional da grade horária, verificável diretamente pela aplicação, e a elegibilidade acadêmica individual, cuja validação depende de informações e procedimentos institucionais que ultrapassam o escopo da ferramenta. Desse modo, o bloqueio de conflitos de horários preserva a consistência temporal dos cenários simulados, sem restringir indevidamente a exploração de alternativas curriculares.
+
+Os oito cenários apresentados no Apêndice A exemplificam essa abordagem ao demonstrar como diferentes configurações de planos de estudos podem ser avaliadas sob perspectivas estatísticas e logísticas. O GRADEON preserva, assim, a autonomia do estudante para investigar possibilidades, compreender as implicações de suas escolhas e avaliar os riscos acadêmicos associados a cada configuração, reconhecendo que sua efetiva execução permanece condicionada às normas e aos procedimentos da instituição.
+    
+            A terceira categoria avalia a complexidade estimada do plano de estudos a partir de três fatores primários: quantidade de disciplinas, carga de créditos e índice histórico de insucesso acadêmico. O índice gerado por essa relação — denominado \textit{score} — constitui um modelo heurístico desenvolvido especificamente para este trabalho, expresso pela Equação~\ref{eq:balanceamento}. A classificação obtida não representa uma métrica absoluta de esforço acadêmico individual, mas sim uma estimativa estatística de carga de trabalho comparativa com base nas taxas históricas de insucesso acadêmico da instituição. Para estruturar essa heurística de balanceamento, propõe-se a seguinte formulação:
+    
+            \begin{equation} \label{eq:balanceamento}
+                \text{Bal.} = \left[ \left( \frac{\sum \text{Créditos}}{20} \right) \times \left( 1 + \frac{\text{Média Insucesso}}{100} \right) \right] \times \left( 1 - 0.04 \times N_{\text{amortecedoras}} \right)
+            \end{equation}
+    
+            O modelo de balanceamento proposto estrutura-se em três segmentos descritos nas próximas seções.
+
+            \subsection{Normalização da carga horária}
+            O primeiro segmento normaliza o volume absoluto da carga horária semestral com base no padrão de 20 créditos. Esse valor corresponde à carga letiva de referência adotada pelo modelo para a normalização — equivalente ao volume típico de um período letivo regular no curso, dentro do intervalo de 12 a 28 créditos previsto no Regime Didático — e evita distorções estatísticas observadas quando a média simples de insucesso é aplicada a seleções com poucos créditos. No Cenário~4, por exemplo, um conjunto de apenas 16 créditos com disciplinas de alto insucesso deixou de ser classificado como ``Sobrecarga Severa'' (falso positivo do modelo anterior) e passou a ``Carga Elevada'' após a normalização.
+
+            \subsection{Amplificação pelo índice de insucesso acadêmico}
+            O segundo segmento atua como um amplificador de risco, no qual a taxa histórica de insucesso acadêmico geral das disciplinas selecionadas aumenta diretamente o coeficiente de esforço calculado para a grade.
+
+            \subsection{Fator de amortecimento}
+            O terceiro segmento fornece o amortecimento do esforço ao introduzir o fator de desconto de disciplinas amortecedoras ($N_{\text{amortecedoras}}$), aplicando um abatimento multiplicativo de $4\%$ para cada componente selecionado que apresente taxa histórica de insucesso acadêmico inferior a $15,0\%$. 
+            
+            Esse limiar de $15\%$ foi calibrado para que disciplinas reconhecidamente leves, como Interação Humano-Computador (2,8\% de insucesso) e Laboratório de Programação (aproximadamente 5\%), sejam classificadas como amortecedoras, enquanto disciplinas de alto insucesso como Cálculo~I (77,7\%) não o sejam. O percentual de $4\%$ foi definido de modo que a inserção de três disciplinas amortecedoras em uma grade com duas disciplinas pesadas reduza o \textit{score} de ``Sobrecarga Severa'' para ``Carga Elevada'', como verificado no Cenário~7, efeito que não seria alcançado com descontos inferiores a $3\%$ ou superiores a $5\%$ sem distorcer outros cenários de validação.
+
+            \subsection{Regras especiais e limites operacionais}
+            Adicionalmente, a heurística incorpora limites práticos e validações pedagógicas para refinar o diagnóstico:
+            \begin{itemize}
+                \item \textbf{Teto físico de disciplinas:} Estabeleceu-se o limite de sete ou mais disciplinas para classificação direta como sobrecarga, reproduzindo a restrição operacional observada no Cenário~2, no qual a alocação simultânea de sete componentes gerou colisões de horário e violações de pré-requisito.
+                \item \textbf{Limite inferior de análise:} O limite mínimo foi definido em menos de três disciplinas selecionadas, desativando o cálculo matemático até que novos componentes sejam inseridos, conforme ilustrado no Cenário~6, em que apenas duas disciplinas resultaram em volume insuficiente para análise significativa.
+                \item \textbf{Grade Regular prescrita:} Caso o estudante selecione todas as disciplinas correspondentes a um período letivo regular prescrito pela instituição, o cálculo matemático é omitido e a interface exibe o status de "Grade Regular", respeitando a distribuição padrão do Projeto Pedagógico.
+            \end{itemize}
+            Ressalta-se que não foram adotadas barreiras rígidas para disciplinas de seis créditos, permitindo que a equação avalie a combinação de forma regular.
+            
+            \subsection{Critérios de Avaliação e o Efeito de Compensação}
+            
+            Este modelo matemático permite o "efeito de compensação". A equação avalia o esforço do semestre como um todo, de modo que, por construção aritmética, disciplinas de menor esforço diluam o peso numérico daquelas com maior carga de trabalho. Trata-se, portanto, de uma propriedade matemática da formulação, e não de um pressuposto sobre o desempenho individual do estudante. Assim, o discente pode planejar cursar disciplinas de dificuldade elevada sem que o planejamento global do semestre seja classificado como insustentável.
+
+            \subsubsection{Imputação de dados para disciplinas novas}
+            Para tratar disciplinas recém-criadas que não possuem histórico na base de dados (pontos cegos estatísticos), o modelo implementa uma técnica de imputação direta. Caso uma disciplina selecionada não possua dados históricos de insucesso acadêmico, o sistema atribui a ela dinamicamente a Mediana Global de Insucesso do Curso, calculada a partir do conjunto de dados históricos das disciplinas (com valor de 18,35\% ou 20,2\% conforme a base histórica utilizada). Optou-se pela mediana em detrimento da média simples para evitar a contaminação estatística gerada por disciplinas com altas taxas de insucesso acadêmico (\textit{outliers}), de forma que a matéria desconhecida espelhe o risco típico de uma disciplina regular. Isso fornece um critério estatístico consistente para o balanceamento em todos os cenários operacionais.
+
+            \subsubsection{Tratamento especial para Trabalho de Conclusão de Curso (TCC)}
+            Além dos pontos cegos estatísticos, as disciplinas de monografia, especificamente TCC I e TCC II, demandaram tratamento específico. Sob o regime didático da instituição, o rendimento nessas matérias é avaliado conceitualmente (Conceito Q), resultando em registros nulos de reprovação numérica tradicional no histórico de dados. O cálculo linear desses componentes introduziria distorções na heurística: a imputação da mediana global inflaria a estimativa de esforço do semestre, ao passo que a atribuição de taxa nula diluiria indevidamente o coeficiente médio. Por essa razão, as disciplinas de monografia foram desconsideradas no cálculo do \textit{score} semestral.
+    
+            A exclusão fundamenta-se na natureza singular e no elevado grau de individualização dessas disciplinas. O esforço associado ao TCC é condicionado por fatores particulares de cada projeto, tais como escopo, profundidade técnica e possíveis interfaces interdisciplinares com outras áreas do conhecimento. Essa heterogeneidade no nível de exigência intelectual inviabiliza a atribuição de um coeficiente fixo de dificuldade, tornando inadequado o uso de taxas históricas de insucesso acadêmico para representar a carga de trabalho de componentes de pesquisa.
+            
+            \subsubsection{Faixas de classificação de esforço}
+            Os resultados da equação dividem-se em quatro faixas de classificação qualitativa de esforço, sintetizadas na Tabela~\ref{tab:faixas_classificacao}.
+
+            \begin{table}[H]
+            \begin{center}
+            \caption{Diretrizes das Faixas de Classificação Heurística}
+            \label{tab:faixas_classificacao}
+            \begin{tabular}{lll}
+            \toprule
+            \textbf{Intervalo de Score} & \textbf{Classificação} & \textbf{Cenários de Validação Associados} \\ \midrule
+            $Bal. < 0,75$ & Carga Reduzida & Cenário 5 (\textit{score} 0,377) \\
+            $0,75 \le Bal. \le 1,25$ & Grade Balanceada & Cenário 1 (1,131) e Cenário 8 (0,974) \\
+            $1,25 < Bal. \le 1,50$ & Carga Elevada & Cenário 4 (1,305) e Cenário 7 (1,321) \\
+            $Bal. > 1,50$ & Sobrecarga Severa & Cenário 3 (1,573) \\ \bottomrule
+            \end{tabular}
+            \end{center}
+            \end{table}
+
+            A correspondência direta entre os limiares e o comportamento observado nos cenários simulados oferece uma justificativa operacional para a escolha dos cortes, vinculando cada intervalo a um diagnóstico validado experimentalmente.
+            
+            \subsubsection{Amortecimento por volume de disciplinas (Capping)}
+            Como a quantidade de disciplinas selecionadas é um dos fatores que compõem a carga global de trabalho do discente, o modelo matemático aplica um limitador superior (\textit{capping}) para semestres compostos por até três disciplinas. Sob essa regra, a equação de balanceamento continua calculando a dificuldade real da grade de forma regular (permitindo resultados como ``Carga Reduzida'' ou ``Grade Balanceada'' caso as matérias sejam leves), mas impede que a classificação final atinja o status mais crítico de ``Sobrecarga Severa''. Esse amortecimento atua como um teto máximo de esforço, reduzindo a sensibilidade do modelo a picos estatísticos isolados e prevenindo diagnósticos alarmantes e superestimados em semestres com poucos componentes. 
+            
+            Essa situação é evidenciada no Cenário~4, no qual três disciplinas de alto insucesso (16 créditos) obtiveram \textit{score} 1,305 (Carga Elevada) e não Sobrecarga Severa. O resultado é consequência direta das duas regras de projeto descritas: a normalização pela carga de referência de 20 créditos e o limitador superior aplicado a seleções com até três disciplinas.
+            
+            A avaliação heurística é atualizada dinamicamente conforme as alterações realizadas pelo discente durante o processo de planejamento, fornecendo \textit{feedback} contínuo para apoiar a tomada de decisão acadêmica.
+    
+            \section{\textit{Web scraping} e portal de dados abertos}
+    
+            O \href{https://dados.ufv.br/}{Portal de Dados Abertos da Universidade Federal de Viçosa} constituiu um elemento relevante para a viabilização deste trabalho. A centralização de dados públicos documentados e padronizados sob a infraestrutura da plataforma CKAN (\textit{Comprehensive Knowledge Archive Network}) reduziu de forma substancial o esforço operacional de aquisição de dados, que usualmente exige processos de web scraping complexos em páginas institucionais dispersas. A obtenção e o tratamento dos dados históricos de insucesso acadêmico e carga horária puderam ser unificados a partir de uma fonte estruturada única, diminuindo o tempo de processamento necessário e garantindo maior consistência estatística para os modelos de recomendação da ferramenta. Esse cenário evidencia o potencial de reprodutibilidade desse tipo de iniciativa para o desenvolvimento de sistemas de apoio à decisão acadêmica em outras instituições.
+
+            A existência do portal foi determinante para o escopo e a viabilidade do GRADEON como projeto de pesquisa. Sem uma fonte centralizada e documentada de dados históricos de desempenho acadêmico, a construção de um motor heurístico de balanceamento exigiria a coleta manual de informações dispersas em boletins, planilhas institucionais e sistemas departamentais, um processo que consumiria grande parte do cronograma disponível. O portal permitiu, a partir de um único arquivo CSV, o acesso a 481 mil registros históricos de ofertas curriculares abrangendo uma década, viabilizando a análise longitudinal de insucesso acadêmico do conjunto de disciplinas do curso. Essa disponibilidade transformou o que seria uma coleta trabalhosa em uma etapa sistemática de ingestão de dados, permitindo que o foco da pesquisa permanecesse no desenvolvimento e na avaliação do modelo de balanceamento.
+    
+            No contexto deste projeto, extraiu-se o conjunto de dados denominado ``Histórico das disciplinas'', o qual registra o desempenho histórico das ofertas curriculares por curso e período letivo. Cada entrada descreve variáveis como o ano e semestre da oferta, o código identificador da disciplina, a carga horária em créditos, o número total de estudantes matriculados e os índices absolutos de aprovação e reprovação. A partir desse mapeamento, torna-se viável analisar o comportamento de insucesso de cada componente de forma longitudinal. Esses dados sofrem um tratamento preliminar e são incorporados à base local da aplicação para alimentar a heurística de balanceamento semanal, cujo mecanismo operacional será detalhado nos capítulos subsequentes.
+    
+            \section{Lógica de processamento e refinamento de dados}
+    
+            \subsection{Deduplicação e filtragem curricular}
+            O sistema intercepta múltiplas ofertas da mesma disciplina e as consolida visualmente. Isso limpa a interface e garante que o esforço do aluno permaneça na escolha dos componentes antes de se preocupar com horários e locais específicos.
+    
+            Além disso, o algoritmo exclui automaticamente as matérias optativas registradas como "Período 0"   no catálogo oficial da UFV. Com essa regra fixa, o usuário não precisa classificar a seleção manualmente, focando apenas no currículo obrigatório recomendado.
+    
+            \subsection{Extração de dados e consumo estático}
+            Durante a etapa de concepção da arquitetura, avaliou-se a possibilidade de obter os dados históricos por meio de consultas dinâmicas em tempo real. Entretanto, essa abordagem tornaria a aplicação dependente da disponibilidade e da estabilidade da infraestrutura de rede da ferramenta da universidade, introduzindo riscos de indisponibilidade e degradação da experiência do usuário. Diante desse cenário, optou-se por incorporar os dados previamente processados à própria aplicação por meio de um arquivo estático, solução que proporciona benefícios relevantes tanto do ponto de vista operacional quanto da usabilidade.
+    
+            A adoção de dados locais também elimina a necessidade de requisições externas durante a execução do sistema, reduzindo significativamente a latência e garantindo respostas suficientemente rápidas para permitir interação contínua durante a montagem da grade, em conformidade com o requisito de reatividade da interface (RNF05). Além disso, a aplicação mantém seu funcionamento independentemente do estado dos servidores institucionais da UFV, garantindo maior disponibilidade e resiliência, inclusive em períodos de elevada demanda, como os processos de matrícula.
+    
+            Por fim, a abordagem também reduz o consumo de banda e o tráfego sobre a infraestrutura da universidade, ao mesmo tempo em que fortalece a privacidade dos usuários, uma vez que informações acadêmicas e credenciais não precisam ser transmitidas continuamente para sistemas externos durante a utilização da aplicação.
+    
+            A obtenção da base de dados foi feita por meio da ferramenta \textit{Data Explorer} do próprio portal de dados abertos da UFV, extraindo-se um arquivo CSV contendo registros de todos os cursos, posteriormente filtrado pelo código das disciplinas presentes na matriz de Sistemas de Informação. Excluíram-se os anos de 2020 e 2021, pois o Período Remoto Emergencial (PRE) adotado durante a pandemia causou variações anômalas nas taxas de aprovação, o que enviesaria a percepção estatística de dificuldade caso os \textit{outliers} não fossem removidos. Após a filtragem, a base foi convertida para JSON, permitindo que o carregamento do explorador de disciplinas ocorra de maneira instantânea. O sistema consolidou dados de 42 disciplinas do curso com taxas históricas de insucesso acadêmico após o processo de agregação.
+    
+            O fluxo de atualização dos dados não é automatizado em tempo real: a base estática incorporada ao sistema deve ser regenerada manualmente a cada semestre por meio de \textit{scripts} de linha de comando. O pipeline principal é composto por rotinas encadeadas via \texttt{npm run dev}:
+            \begin{itemize}
+                \item \texttt{prebuild-\allowbreak scrape.mjs}: Realiza a raspagem do catálogo de disciplinas e dos horários do Registro Escolar (disparando internamente o \texttt{dti-schedule-\allowbreak scraper.mjs}).
+                \item \texttt{src/scripts/\allowbreak csv\_parser.mjs}: Processa o arquivo CSV de histórico acadêmico consolidado e injeta as taxas de insucesso acadêmico calculadas no arquivo JSON estruturado.
+                \item \texttt{quick-\allowbreak schedule-\allowbreak update.mjs}: Permite atualizar de forma isolada os horários das turmas sem a necessidade de rescrapar integralmente o catálogo de disciplinas, acelerando a preparação de dados para novos semestres.
+            \end{itemize}
+            O arquivo final gerado por esse pipeline é consumido diretamente pelo frontend do sistema, dispensando processamentos adicionais na rotina \texttt{unified-\allowbreak Pipeline.ts}.
+    
+            \chapter{Resultados}\label{sec:resultados}
+    
+            Como resultado do desenvolvimento, foi implementada uma plataforma destinada ao apoio do planejamento acadêmico de estudantes do curso de Sistemas de Informação. A avaliação da solução foi conduzida por meio da construção de cenários representativos de matrícula e da análise sistemática das respostas produzidas pelo motor de alocação de disciplinas.
+    
+            O projeto concentrou-se na oferta de suporte analítico ao processo decisório dos estudantes, empregando técnicas de análise exploratória para transformar dados históricos em informações úteis ao planejamento. Dessa forma, buscou-se criar condições para reduzir o esforço analítico associado à escolha de disciplinas, integrando mecanismos de análise quantitativa a uma interface unificada e orientada à tomada de decisão.
+    
+            \section{Requisitos}
+
+            Os requisitos do GRADEON foram consolidados durante a fase de análise descrita na Metodologia (Seção~\ref{sec:metodos}) e orientaram cada etapa do desenvolvimento. Eles dividem-se em duas categorias: os requisitos funcionais, que definem as funcionalidades específicas que o sistema deve executar, e os requisitos não funcionais, que estabelecem as propriedades de qualidade, usabilidade e confiabilidade esperadas da plataforma. O atendimento a cada requisito foi verificado durante a implementação e é detalhado a seguir.
+
+            \textbf{Requisitos funcionais:}
+
+            \textbf{RF01 -- Visualização Curricular Hierárquica}: implementada por meio do explorador interativo de disciplinas, que apresenta a matriz curricular em colunas representativas dos períodos letivos recomendados pelo catálogo, com cartões individuais exibindo código, nome e taxa histórica de insucesso acadêmico (Seção~\ref{sec:interface}).
+
+            \textbf{RF02 -- Rastreamento Dinâmico de Pré-requisitos}: implementado pelo realce visual que destaca pré-requisitos e disciplinas dependentes ao interagir com um cartão de disciplina, atenuando componentes não relacionados (Seção~\ref{sec:interface}).
+
+            \textbf{RF03 -- Simulação e Seleção de Componentes}: implementada pelo construtor de grades que permite selecionar disciplinas e turmas, alocá-las na grade semanal via arrastar e soltar, e visualizar a composição do semestre em tempo real (Seção~\ref{sec:interface}).
+
+            \textbf{RF04 -- Cálculo Heurístico de Carga Pedagógica}: implementado por meio da Equação~\ref{eq:balanceamento}, que computa a classificação de balanceamento da grade combinando créditos e taxas históricas de insucesso acadêmico. Os resultados deste cálculo são avaliados nas Seções~\ref{sec:validacao} e~\ref{sec:cenarios}.
+
+            \textbf{RF05 -- Detecção de Conflitos de Horário}: implementada pela análise de interseção entre os intervalos temporais das turmas selecionadas, com sinalização visual imediata das sobreposições e bloqueio de exportação da grade até que o conflito seja resolvido (Seção~\ref{sec:interface}).
+
+            \textbf{RF06 -- Geração Recursiva de Grades}: implementada pelo algoritmo de busca recursiva que encontra combinações viáveis de turmas isentas de colisões de horário (Seção~\ref{sec:interface}).
+
+            \textbf{RF07 -- Exportação de Relatórios}: implementada pela geração de documentos PDF contendo as disciplinas selecionadas, turmas, salas e a grade semanal (Seção~\ref{sec:interface}).
+
+            \textbf{Requisitos não funcionais:}
+
+            \textbf{RNF01 -- Facilidade de Aprendizado e Familiaridade Visual}: priorizada pela organização da matriz curricular como elemento central da interação, com indicadores complementares em áreas secundárias, reduzindo ruído visual (Seção~\ref{sec:interface}).
+
+            \textbf{RNF02 -- Fluidez e Agilidade na Construção do Planejamento}: garantida pela arquitetura baseada no cliente, que elimina requisições de rede durante a interação e permite atualizações instantâneas da interface (Seção~\ref{sec:interface}).
+
+            \textbf{RNF03 -- Prevenção e Alerta Imediato contra Erros de Matrícula}: implementada pelos mecanismos de detecção de colisões e validação de pré-requisitos em tempo real, com alertas visuais imediatos (Seção~\ref{sec:interface}).
+
+            \textbf{RNF04 -- Clareza e Interpretação Intuitiva de Indicadores Acadêmicos}: obtida pela escala cromática de severidade que traduz \textit{scores} numéricos em categorias qualitativas visuais (verde a vermelho), acompanhadas de orientações pedagógicas textuais (Seção~\ref{sec:interface}).
+
+            \textbf{RNF05 -- Sensação de Reatividade e Interação Instantânea}: sustentada pela adoção de dados locais e ausência de dependência de servidores, resultando em respostas suficientemente rápidas para permitir interação contínua durante as operações de arraste e visualização.
+            
+            \textbf{RNF06 -- Privacidade, Autonomia e Preservação dos Dados}: garantida pela ausência de \textit{login} e pelo uso de \textit{sessionStorage}, que mantém os dados do planejamento apenas durante a sessão ativa e os descarta ao fechar o navegador (Seção~\ref{sec:interface}).
+    
+            \section{Interface e funcionalidades implementadas}\label{sec:interface}
+    
+            A tela principal do GRADEON organiza o conjunto de disciplinas do curso de Sistemas de Informação considerado pelo sistema em colunas correspondentes a cada período letivo sugerido pelo catálogo oficial. Essa disposição permite ao estudante visualizar simultaneamente o encadeamento das disciplinas e sua distribuição temporal ao longo da graduação. Cada disciplina é representada como um cartão individual que exibe seu código, nome abreviado e taxa histórica de insucesso acadêmico, fornecendo ao usuário uma leitura imediata do risco associado a cada componente curricular.
+    
+            Para sustentar a avaliação empírica e mostrar a robustez do \textit{software} frente à complexidade da matriz curricular do curso de Sistemas de Informação da UFV, foram mapeadas e processadas 42 disciplinas (sendo 38 obrigatórias e 4 optativas), totalizando 35 relações de pré-requisito exclusivas, que estruturam as respectivas dependências a montante e fluxos de encadeamento. O recorte de 4 disciplinas optativas deve-se ao fato de a raspagem ter sido realizada com base nas turmas efetivamente ofertadas em um semestre letivo específico (catálogo de 2026, vigente à época do desenvolvimento): embora a matriz curricular do curso contemple um número maior de optativas, nem todas são oferecidas a cada semestre. 
+            
+            Dessa forma, apenas aquelas com turmas abertas e dados de horários disponíveis no sistema do Registro Escolar foram incluídas na base, garantindo que o estudante possa simular a alocação real desses componentes na grade semanal. Adicionalmente, a base de dados do sistema consolida 79 turmas teóricas ativas e 19 turmas práticas com seus respectivos horários e docentes, permitindo a geração automática de combinações viáveis de grades semestrais isentas de colisões físicas. Comparado ao método de planejamento manual (que exige a consulta dispersa a catálogos curriculares e tabelas de horários em formato PDF), o uso da plataforma interativa tem o potencial de reduzir a necessidade de consultas diretas aos sistemas institucionais durante o período de matrícula.
+    
+           A Figura~\ref{fig:interface_principal} apresenta a interface principal do sistema:
+
+\begin{figure}[H]
+    \centering
+    \caption{Interface principal do GRADEON exibindo o explorador interativo de disciplinas}
+    \label{fig:interface_principal}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_home.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Ao interagir com um cartão de disciplina na matriz curricular (Tela Inicial), a disciplina recebe um realce visual com contorno brilhante, além da expansão de suas dimensões, indicando seu estado ativo. Adicionalmente, o sistema aciona a lógica de dependência visual: todas as disciplinas que possuem relação de pré-requisito ou que dependem futuramente da disciplina selecionada também são destacadas, enquanto os componentes não relacionados são atenuados visualmente. Esse mecanismo permite ao discente compreender a sua posição exata no fluxo curricular, antecipando o impacto de eventuais reprovações ou atrasos no planejamento em períodos futuros sem a necessidade de consultar o catálogo de graduação em paralelo, conforme demonstrado na Figura~\ref{fig:dependencia_visual}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Destaque visual de pré-requisitos e dependências ao interagir com uma disciplina na tela inicial}
+    \label{fig:dependencia_visual}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_dependencia_visual.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Ao selecionar uma disciplina na matriz, a área dinâmica da Tela Inicial apresenta lateralmente um painel detalhado contendo créditos, pré-requisitos, turmas, insucesso histórico, período de oferta e disciplinas dependentes, conforme demonstrado na Figura~\ref{fig:overview}. Essas informações são agregadas a partir da base curricular e permitem ao estudante avaliar simultaneamente aspectos estruturais e estatísticos do componente sob análise. A taxa histórica de insucesso acadêmico da disciplina é apresentada por meio de categorias visuais graduadas de risco (baixo, médio e alto), permitindo ao usuário identificar de maneira ágil o nível de dificuldade histórica de cada matéria e como ela se comporta em relação ao fluxo curricular.
+
+           \begin{figure}[H]
+    \centering
+    \caption{Painel detalhado da disciplina selecionada (Overview) com a exibição de créditos, pré-requisitos, turmas, insucesso, oferta e dependentes}
+    \label{fig:overview}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_overview.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            O componente \textit{SelectedCards}, exibido na área dinâmica da Tela Inicial, consolida informações acadêmicas derivadas do conjunto de disciplinas selecionadas, trazendo o somatório de cada disciplina selecionada pelo discente. Entre as métricas apresentadas estão o índice de balanceamento da grade, o número de disciplinas, o total de créditos acumulados, a listagem dos locais, os códigos das disciplinas selecionadas e os turnos disponíveis, conforme demonstrado na Figura~\ref{fig:selected_cards}. Além disso, o sistema calcula automaticamente o índice de balanceamento da grade (calculado pela Equação~\ref{eq:balanceamento}) e o classifica em quatro categorias principais (Carga Reduzida, Grade Balanceada, Carga Elevada e Sobrecarga Severa), complementadas pelos estados especiais de Grade Regular e de Poucas Disciplinas, conforme apresentado nas Figuras~\ref{fig:recomendacao_regular} a~\ref{fig:recomendacao_poucas}. A classificação é atualizada em tempo real conforme o usuário modifica a composição do semestre. Para otimizar o espaço físico na interface e evitar quebras de leiaute, o conteúdo textual que apresenta maior largura, como a listagem de locais e os códigos das disciplinas, desloca-se dinamicamente da direita para a esquerda, funcionando como um letreiro digital contínuo sempre que o texto excede os limites físicos de exibição do cartão. Caso as disciplinas de Trabalho de Conclusão de Curso integrem a seleção, o campo de créditos exibe um selo adicional indicando a presença de carga de pesquisa (\textit{+ TCC~I} ou \textit{+ TCC~II}), garantindo que o volume real de trabalho seja visível sem distorcer a aritmética do modelo.
+
+          \begin{figure}[H]
+    \centering
+    \caption{Componente de consolidação das disciplinas selecionadas (SelectedCards) com indicadores de semestre e efeito de letreiro contínuo para campos longos}
+    \label{fig:selected_cards}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_selected_cards.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+
+            Para a montagem física e alocação horária do plano de estudos, o estudante navega para a Tela de Montagem de Grade. Nessa interface, as disciplinas previamente selecionadas são apresentadas em um painel lateral esquerdo, desdobradas em cartões que correspondem às turmas disponíveis (como T1 e T2) e seus respectivos horários e docentes. A partir desse painel, o discente pode selecionar ou arrastar as turmas para a grade semanal, permitindo comparar alternativas de horários e analisar colisões potenciais antes de consolidar a escolha, conforme ilustrado na Figura~\ref{fig:detalhes_disciplina}.
+
+           \begin{figure}[H]
+    \centering
+    \caption{Painel lateral esquerdo com a listagem de turmas disponíveis para a grade (Tela de Montagem de Grade)}
+    \label{fig:detalhes_disciplina}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_detalhes_disciplina.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+            A flexibilidade do motor de balanceamento reside na geração de diagnósticos adaptativos para as diferentes composições semestrais simuladas. No total, o sistema comporta seis estados distintos de recomendação pedagógica acionados na interface.
+    
+            O primeiro diagnóstico, denominado Grade Regular, é direcionado aos estudantes que optam por manter a sequência acadêmica exata recomendada pelo projeto pedagógico do curso. Ao preencher o semestre exclusivamente com as disciplinas obrigatórias de um período letivo regular, sem a inserção de componentes externos, a aplicação exibe uma mensagem de apoio voltada a incentivar a manutenção do fluxo curricular recomendado pela instituição. Essa abordagem de \textit{design} atua de forma consultiva e valoriza a progressão padrão sugerida pela instituição, como ilustrado na Figura~\ref{fig:recomendacao_regular}.
+    
+            \begin{figure}[H]
+    \centering
+    \caption{Painel de orientação pedagógica exibindo o status de Grade Regular}
+    \label{fig:recomendacao_regular}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_recomendacao_regular.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            A classificação de Carga Reduzida é ativada quando a composição de matérias resulta em um volume de créditos e esforço matemático inferior a $0,75$. Nesses cenários, a aplicação apresenta uma recomendação voltada a orientar o estudante sobre a menor demanda acadêmica daquele planejamento, sugerindo a possibilidade de inclusão de novos componentes curriculares para acelerar a progressão ou a conciliação com atividades externas. A Figura~\ref{fig:recomendacao_reduzida} exemplifica a exibição desse status.
+    
+           \begin{figure}[H]
+    \centering
+    \caption{Painel de orientação pedagógica exibindo o status de Carga Reduzida}
+    \label{fig:recomendacao_reduzida}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_recomendacao_reduzida.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            O \textit{status} de Grade Balanceada representa o ponto de equilíbrio determinado pelo modelo da Equação~(\ref{eq:balanceamento}), sendo acionado quando o \textit{score} calculado posiciona-se no intervalo de $0,75$ a $1,25$. A recomendação indica uma distribuição equilibrada de disciplinas com diferentes perfis de insucesso histórico, sinalizando a viabilidade e a estabilidade do planejamento acadêmico. Esse comportamento da interface é apresentado na Figura~\ref{fig:painel_balanceamento}.
+    
+           \begin{figure}[H]
+    \centering
+    \caption{Painel dinâmico de balanceamento exibindo a orientação pedagógica para o status de Grade Balanceada}
+    \label{fig:painel_balanceamento}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_recomendacao_balanceada.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Caso a simulação da grade horária concentre disciplinas com altos índices históricos de insucesso acadêmico ou um volume de créditos substancial, o \textit{score} alcança o intervalo entre $1,25$ e $1,50$, disparando o diagnóstico de Carga Elevada. A ferramenta emite um alerta pedagógico na interface para indicar a densidade do semestre e sugerir a intercalação de componentes de alto insucesso com disciplinas de menor dificuldade. O leiaute desse alerta é exibido na Figura~\ref{fig:recomendacao_elevada}.
+    
+           \begin{figure}[H]
+    \centering
+    \caption{Painel de orientação pedagógica exibindo o status de Carga Elevada}
+    \label{fig:recomendacao_elevada}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_recomendacao_elevada.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            O diagnóstico de Sobrecarga Severa é disparado em situações nas quais a combinação matemática ultrapassa o \textit{score} limite de $1,50$ ou quando a grade física ultrapassa o limite de sete disciplinas simultâneas. Nesses cenários, a orientação pedagógica assume caráter preventivo, alertando o usuário sobre o risco elevado de insucesso acadêmico e sugerindo a reestruturação da seleção de disciplinas. A Figura~\ref{fig:recomendacao_sobrecarga} detalha esse status.
+    
+            \begin{figure}[H]
+    \centering
+    \caption{Painel de orientação pedagógica exibindo o status de Sobrecarga Severa}
+    \label{fig:recomendacao_sobrecarga}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_recomendacao_sobrecarga.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Por fim, a aplicação implementa um estado denominado Poucas Disciplinas, voltado a mitigar a insuficiência de dados de entrada para o cálculo matemático. Sempre que o planejamento apresentar menos de três disciplinas, as fórmulas de balanceamento são desativadas e o painel pedagógico orienta o usuário a selecionar mais componentes para obter uma análise consistente. Esse estado de espera pode ser observado na Figura~\ref{fig:recomendacao_poucas}.
+    
+            \begin{figure}[H]
+    \centering
+    \caption{Painel de orientação pedagógica exibindo o status de Poucas Disciplinas}
+    \label{fig:recomendacao_poucas}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_recomendacao_poucas.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            A representação visual dos resultados constitui um elemento central da estratégia de comunicação adotada pelo GRADEON. Cada classificação produzida pelo modelo de balanceamento é associada a uma escala cromática de severidade, permitindo que o estudante identifique rapidamente o nível estimado de esforço acadêmico do semestre. Os estados classificados como "Grade Regular" e "Grade Balanceada" são representados por tonalidades suaves de amarelo e verde (\textit{severity-medium}), indicando uma configuração compatível com os parâmetros esperados de progressão acadêmica. A condição de `Carga Reduzida'' recebe sinalização em verde discreto (\textit{severity-low}), enquanto os diagnósticos de `Carga Elevada'' e ``Sobrecarga Severa'' são destacados por tonalidades progressivamente mais intensas de vermelho (\textit{severity-high} e \textit{severity-critical}), enfatizando cenários que demandam maior atenção durante o planejamento.
+    
+    A adoção dessa codificação visual tem como objetivo reduzir o esforço interpretativo exigido do usuário. Em vez de depender exclusivamente da análise de indicadores numéricos ou percentuais históricos de insucesso acadêmico, o sistema converte os resultados do modelo em categorias qualitativas acompanhadas de orientações pedagógicas diretamente relacionadas à configuração da grade selecionada. Dessa forma, informações estatísticas potencialmente complexas são apresentadas em um formato mais acessível e imediatamente compreensível.
+    
+     Essa abordagem busca ampliar o suporte oferecido ao processo de tomada de decisão acadêmica. Ao integrar métricas quantitativas, \textit{feedback} textual e sinalizações visuais em tempo real, a ferramenta possibilita que o estudante avalie diferentes cenários de matrícula de maneira comparativa, considerando simultaneamente a carga de créditos, os índices históricos de insucesso acadêmico e a composição geral do semestre. Como resultado, o planejamento acadêmico deixa de se apoiar exclusivamente em consultas fragmentadas a diferentes fontes de informação e passa a ser conduzido em um ambiente integrado, capaz de fornecer subsídios objetivos para a construção de um plano de estudos mais equilibrado e compatível com os objetivos do discente.
+    
+    
+    
+            A Figura~\ref{fig:construtor_horarios} apresenta o módulo de construção de horários do GRADEON. Antes de selecionar disciplinas, a tela mostra uma grade completamente vazia, caracterizando o estado inicial da aplicação.
+    
+            \begin{figure}[H]
+    \centering
+    \caption{Ambiente interativo de construção da grade horária}
+    \label{fig:construtor_horarios}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_grade_semanal.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Nessa interface, as disciplinas selecionadas são organizadas em cartões correspondentes às turmas disponíveis, exibindo de forma resumida os dias e horários de oferta. As turmas são agrupadas visualmente por seção (como T1 e T2), permitindo comparação direta entre diferentes ofertas da mesma disciplina. O estudante pode inserir disciplinas na grade semanal por meio de interação direta, selecionando ou arrastando as turmas desejadas para a área de horários.
+    
+            A grade é estruturada em formato matricial, distribuindo os horários entre segunda e sexta-feira e organizando os períodos letivos em blocos temporais. À medida que as turmas são adicionadas, o sistema projeta visualmente sua ocupação nos respectivos horários, permitindo ao usuário acompanhar a construção da grade em tempo real.
+    
+            Durante operações de arrastar e soltar, o sistema apresenta uma visualização prévia da posição que será ocupada pela disciplina. Durante o arraste, o sistema renderiza blocos temporários translúcidos com o rótulo de pré-visualização para indicar exatamente onde a disciplina será posicionada após a confirmação. Caso a inserção resulte em conflito de horário com outra disciplina já alocada, a prévia é automaticamente sinalizada, permitindo ao estudante identificar a incompatibilidade antes mesmo da confirmação da ação. A Figura~\ref{fig:previa_arraste} ilustra esse comportamento.
+    
+           \begin{figure}[H]
+    \centering
+    \caption{Pré-visualização durante a operação de arrastar e soltar no construtor de horários}
+    \label{fig:previa_arraste}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_previa_arraste.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Conforme observado na Figura~\ref{fig:previa_arraste}, cada bloco temporário exibe o rótulo ``PRÉVIA'' em seu interior, sinalizando ao usuário que a alocação ainda não foi confirmada. Quando a posição de destino já se encontra ocupada por outra disciplina, o sistema altera automaticamente o rótulo para ``CONFLITO'' e substitui a estilização padrão, caracterizada por bordas tracejadas e fundo translúcido, por uma moldura vermelha com animação pulsante, alertando visualmente o estudante sobre a sobreposição iminente antes mesmo da conclusão do gesto de arraste.
+    
+            A detecção de colisões de horários ocorre em tempo real por meio da análise de interseção entre intervalos de horário. Quando uma sobreposição é identificada, a interface destaca visualmente o conflito na grade semanal e bloqueia a exportação da configuração até que a inconsistência seja corrigida. O usuário pode remover diretamente os elementos incompatíveis por meio da própria grade, promovendo correções imediatas sem necessidade de recarregamento da página.
+            
+            O botão ``Gerar Aleatória'' aciona o algoritmo de busca recursiva para sugerir combinações viáveis de turmas; porém, quando conflitos são detectados na grade, o mesmo botão assume automaticamente o rótulo ``Resolver Conflitos'' e aplica uma estilização vermelha pulsante, indicando que sua ação prioritária passa a ser a resolução das sobreposições identificadas por meio da geração de uma nova combinação de turmas livre de colisões. Esse recurso utiliza busca recursiva com um comportamento randômico para selecionar combinações de turmas que minimizem ou eliminem sobreposições temporais, oferecendo ao estudante mais uma alternativa exploratória e ágil para a construção de grades viáveis. Quando não existe solução completamente livre de conflitos, o algoritmo produz a configuração apenas com elementos que não se sobrepõem.
+    
+            A Figura~\ref{fig:conflito_horarios} ilustra a detecção e sinalização visual de conflitos de horário na grade semanal.
+    \begin{figure}[H]
+    \centering
+    \caption{Detecção e sinalização visual de conflitos de horário na grade semanal}
+    \label{fig:conflito_horarios}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_conflito_horarios.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            Conforme apresentado na Figura~\ref{fig:conflito_horarios}, o bloco de conflito exibe explicitamente os códigos das disciplinas envolvidas na sobreposição (por exemplo, ``MAP298 + SIN213''), permitindo que o estudante identifique imediatamente quais componentes curriculares estão em disputa pelo mesmo intervalo temporal. Visualmente, esses blocos recebem uma animação pulsante em vermelho, reforçando a urgência da resolução.
+    
+            A interface do construtor de horários dispõe de uma barra de ações na parte inferior da tela, composta por três controles contextuais. O botão ``Limpar Grade'' permite ao estudante reiniciar completamente a configuração da grade semanal, removendo todas as turmas previamente alocadas. 
+            
+            O botão ``Exportar Grade'' aciona a geração do relatório em formato PDF; entretanto, quando o sistema identifica a presença de conflitos não resolvidos, esse controle é automaticamente desabilitado, sua opacidade é reduzida e o cursor assume o estado de bloqueio, impedindo a exportação de configurações inconsistentes. 
+        
+    
+           As grades geradas podem ser exportadas em formato PDF. A Figura~\ref{fig:exportacao_pdf} ilustra esse recurso de geração de relatórios.
+
+% ---------------------------------------------------------
+% ESPAÇO PARA IMAGEM 4: Exportação para PDF
+% ---------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \caption{Exportação da grade horária para PDF}
+    \label{fig:exportacao_pdf}
+    \includegraphics[width=0.9\textwidth]{images/GRADEON_exportacao_pdf.png}
+
+    \small{Fonte: elaborado pelo próprio autor.}
+\end{figure}
+    
+            O relatório apresenta a relação das disciplinas selecionadas, créditos, turmas e salas correspondentes, além de uma representação tabular da distribuição semanal dos horários. O recurso foi desenvolvido para facilitar o armazenamento, impressão e compartilhamento do planejamento semestral, preservando a compatibilidade com a forma organizada de se exibir as decisões tomadas no SAPIENS. 
+    
+            Do ponto de vista das decisões de experiência do usuário, a organização visual prioriza a matriz curricular como elemento central da interação, mantendo indicadores e informações complementares em áreas secundárias da interface, reduzindo o ruído visual e concentrando o foco na montagem estruturada do plano de estudos.
+    
+            \section{Avaliação do comportamento do algoritmo de balanceamento}\label{sec:validacao}
+
+            Para avaliar a sensibilidade estatística do algoritmo, conduziram-se testes unitários utilizando cenários críticos de matrícula. O modelo de balanceamento original (baseado exclusivamente em densidade relativa de créditos), que constitui a primeira versão da heurística desenvolvida neste trabalho, apresentava limitações relacionadas à baixa granularidade estatística. A Tabela~\ref{tab:validacao_casos} apresenta a resposta comparativa entre essa abordagem anterior do modelo e a formulação atual com amortecimento.
+    
+            \begin{table}[H]
+            \centering
+            \caption{Comparativo de Classificação: Modelo Anterior vs. Modelo com Amortecimento}
+            \label{tab:validacao_casos}
+            \resizebox{\textwidth}{!}{%
+            \begin{tabular}{@{}lccccl@{}}
+            \toprule
+            \textbf{Configuração da Seleção} & \textbf{Créditos} & \textbf{Média Insucesso} & \textbf{Modelo Anterior} & \textbf{Modelo Atual} & \textbf{Efeito Acadêmico Observado} \\ \midrule
+            Cálculo I + Prog. + Inf. e Sociedade & 14 & 46,77\% & Carga Elevada & Grade Balanceada & Compensação correta por baixo volume total \\
+            Cálculo I + Prog. + Matéria Difícil & 16 & 60,47\% & Sobrecarga Severa & Carga Elevada & Transição calibrada de risco \\
+            Cálculo I + Prog. + 2 Matérias Fáceis & 20 & 37,85\% & Sobrecarga Severa & Carga Elevada & Amortecimento dilui a pressão global \\
+            Cálculo I + Prog. + 2 Matérias Difíceis & 20 & 57,85\% & Sobrecarga Severa & Sobrecarga Severa & Risco crítico real e identificação precisa \\ \bottomrule
+            \end{tabular}%
+            }
+            \end{table}
+    
+            A análise da tabela indica que o modelo antigo falhava ao permitir que disciplinas isoladas de altíssimo insucesso distorcessem a média simples, induzindo a falsos-positivos de "Sobrecarga Severa", mesmo quando o volume de créditos era reduzido. A introdução da normalização absoluta por 20 créditos corrige essa distorção. Paralelamente, o fator de amortecimento atua de forma multiplicativa mitigando o peso punitivo da média quando o estudante insere matérias de baixo insucesso estrategicamente.
+
+            Na interface do sistema, essas respostas do algoritmo de balanceamento são traduzidas em \textit{feedback} visual imediato. Em casos com \textit{score} inferior a 1,25 (como no primeiro caso da Tabela~\ref{tab:validacao_casos}), as caixas de métricas do painel de indicadores adquirem tonalidades suaves, sinalizando estabilidade. Quando a combinação atinge a faixa crítica superior a 1,50 (como no quarto caso), os mesmos elementos assumem coloração vermelha de alta intensidade, alertando o estudante sobre o risco elevado de insucesso acadêmico naquela configuração.
+    
+            \section{Simulação de planejamento acadêmico}\label{sec:cenarios}
+    
+            Para avaliar o comportamento e a sensibilidade do algoritmo do GRADEON em situações práticas, foi estruturado um ciclo de simulações sistemáticas cobrindo oito cenários realistas de montagem de grade horária para o curso de Sistemas de Informação. As simulações foram conduzidas manualmente por meio da interface do sistema: para cada cenário, selecionaram-se as disciplinas correspondentes no explorador curricular, alocaram-se as turmas na grade semanal e registrou-se a classificação de balanceamento exibida pelo painel de indicadores, juntamente com os status de viabilidade de horários e pré-requisitos. Cada simulação foi repetida três vezes para confirmar a consistência dos resultados. Esses cenários contam com dados de disciplinas catalogadas na base histórica (considerando o período de 2010 a 2024, com exclusão dos anos de 2020 e 2021 devido às anomalias do Período Remoto Emergencial), com variações de carga horária e perfis de insucesso distintos (desde disciplinas críticas como Cálculo I, com 77,7\% de insucesso histórico, até disciplinas de baixo insucesso como Interação Humano-Computador, com 2,8\%).
+    
+            Um dos aspectos centrais dessa etapa de validação consiste na análise integrada de três dimensões de consistência no cruzamento de disciplinas: a classificação quantitativa do esforço pedagógico, a consistência física de horários (evitando choque de aulas na Turma 1) e o fluxo curricular de pré-requisitos (sinalizando violações de encadeamento hierárquico para ciência do estudante).
+    
+            A Tabela 5 sintetiza os cenários simulados, apresentando a descrição de cada um, a quantidade de disciplinas e créditos envolvidos, o \textit{score} quantitativo obtido pela Equação~\ref{eq:balanceamento}, a classificação final gerada e o correspondente status de viabilidade da matrícula.
+    
+            \begin{table}[H]
+            \begin{center}
+            \label{tab:cenarios_simulacao}
+            \resizebox{\textwidth}{!}{%
+            \begin{tabular}{|c|>{\centering\arraybackslash}p{0.35\linewidth}|c|c|>{\centering\arraybackslash}p{0.24\linewidth}|>{\centering\arraybackslash}p{0.22\linewidth}|}
+             \hline
+             \textbf{Cenário} & \textbf{Descrição do Caso e Filosofia do Modelo} & \textbf{Disc.} & \textbf{Créd.} & \textbf{Classificação (Score)} & \textbf{Status de Viabilidade} \\
+             \hline
+             1 & Grade Perfeitamente Balanceada (Equilíbrio) & 5 & 20 & Grade Balanceada (1,131) & Autorizada \\
+             \hline
+             2 & Sobrecarga Física Extrema (Grade Inválida) & 7 & 30 & Sobrecarga Severa & Inviável \\
+             \hline
+             3 & Sobrecarga Cognitiva Extrema & 5 & 22 & Sobrecarga Severa (1,573) & Autorizada \\
+             \hline
+             4 & Amortecimento por Baixo Volume (3 pesadas) & 3 & 16 & Carga Elevada (1,305) & Autorizada \\
+             \hline
+             5 & Carga Reduzida (Semestre focado em estágio) & 3 & 8 & Carga Reduzida (0,377) & Autorizada \\
+             \hline
+             6 & Volume Insuficiente para Análise (<3 disc.) & 2 & 12 & requer 3+ disciplinas & Autorizada \\
+             \hline
+             7 & Efeito Amortecedor (Inserção de disciplinas amortecedoras) & 5 & 22 & Carga Elevada (1,321) & Autorizada \\
+             \hline
+             8 & Exceção Operacional (Conflito de Horário Direto) & 3 & 14 & Grade Balanceada (0,974) & Bloqueada (Colisão Física) \\
+             \hline
+            \end{tabular}%
+            }
+            \caption{Cenários de simulação acadêmica e validação de regras do algoritmo}
+            \end{center}
+            \end{table}
+    
+            No \textbf{Cenário 1}, a filosofia de equilíbrio dinâmico foi testada ao intercalar disciplinas de alto insucesso (Cálculo I e Lógica) com três disciplinas amortecedoras (insucesso < 15\%: Informática e Sociedade, Interação Humano-Computador e Laboratório de Programação) que não possuem conflito de pré-requisitos nem de horários. A seleção obteve um \textit{score} de 1,131, classificado como "Grade Balanceada", atenuando a carga cognitiva e indicando a viabilidade operacional e pedagógica do semestre.
+
+            O \textbf{Cenário 2} demonstra o funcionamento das restrições implementadas e dos limites do sistema ao classificar a grade como "Sobrecarga Severa" (status "Inviável") devido ao limite físico de sete disciplinas. A análise integrada identificou, além da sobrecarga numérica, infrações estruturais: conflito de pré-requisito (Estatística e Álgebra Linear exigem aprovação prévia em Cálculo I) e colisões físicas de horários (Cálculo I com Álgebra Linear e Programação com Estatística e Informática e Sociedade). Cabe ao estudante, de posse dessas informações, buscar a orientação acadêmica para validar os trâmites necessários.
+
+            O \textbf{Cenário 3} cruza cinco disciplinas de elevado insucesso histórico (Álgebra Linear, Matemática Discreta, Computação Orientada a Objetos e Organização de Computadores). Embora represente uma configuração associada a elevada carga acadêmica (classificada corretamente como "Sobrecarga Severa", \textit{score} 1,573), as matérias pertencem a períodos variados sem dependência acadêmica direta entre si. Como a montagem física da grade está livre de colisões, a matrícula é pedagogicamente desaconselhada, mas regimentalmente autorizada.
+
+            A avaliação das exceções matemáticas de atenuação do score e baixa carga é demonstrada nos \textbf{Cenários 4, 5 e 6}. No \textbf{Cenário 4}, a seleção de três disciplinas com elevadas taxas históricas de insucesso acadêmico (Cálculo I, Programação e Matemática Discreta) teve seu \textit{score} matemático limitado a 1,305 ("Carga Elevada") devido ao amortecimento por baixo volume físico de disciplinas, evitando uma classificação excessivamente severa. O \textbf{Cenário 5} exemplifica o status de Carga Reduzida, simulando um planejamento com baixo volume de créditos (8 créditos em 3 disciplinas) voltado a estudantes que necessitam conciliar a grade com estágios ou atividades externas. O algoritmo computa um \textit{score} de 0,377, indicando a baixa exigência semestral. Já o \textbf{Cenário 6} ilustra que seleções com menos de três disciplinas são fixadas sumariamente como "requer 3+ disciplinas", visto que não há volume suficiente de dados para ativar as fórmulas de balanceamento.
+
+            O \textbf{Cenário 7} evidencia o efeito mitigador da inserção de disciplinas amortecedoras, reduzindo o \textit{score} de uma grade pesada contendo Álgebra Linear e Matemática Discreta ao adicionar Interação Humano-Computador e Laboratório de Programação (Carga Elevada, \textit{score} 1,321). 
+
+            Por fim, o \textbf{Cenário 8} avalia os mecanismos automáticos de bloqueio de grades inviáveis. No Cenário 8, a seleção de matérias independentes (Programação, Teoria Geral da Administração e Lógica) resulta em uma classificação saudável de "Grade Balanceada" (\textit{score} 0,974). No entanto, o sistema detectou uma colisão física exata de horários da Turma 1 entre Programação e Teoria Geral da Administração, gerando bloqueio físico. 
+    
+            \section{Avaliação de conflitos e tratamento de dados}
+    
+            O ciclo de testes também submeteu o motor de intersecção a cenários estruturais críticos. Foram realizados ensaios contendo combinações propositalmente conflitantes (como disciplinas oferecidas no mesmo bloco do mesmo dia), verificando a correta identificação de sobreposições temporais. A Tabela~\ref{tab:problemas_classicos} sumariza as restrições estruturais identificadas, os sintomas observados e as respectivas abordagens implementadas para solucioná-las.
+    
+            \begin{table}[h]
+            \centering
+            \caption{Avaliação de Tratamento de Dados e Solução de Restrições}
+            \label{tab:problemas_classicos}
+            \resizebox{\textwidth}{!}{%
+            \begin{tabular}{@{}llll@{}}
+            \toprule
+            \textbf{Restrição Estrutural} & \textbf{Sintoma Observado} & \textbf{Abordagem Implementada} & \textbf{Validação} \\ \midrule
+            Dados Órfãos (MAP, ADE) & Falsos-negativos de ofertas & Raspagem assíncrona de prefixos & Captura de todos os códigos ativos \\
+            Colisão em Blocos Assimétricos & Sobreposição invisível & Intersecção matemática de intervalos & Detecção determinística de sobreposições \\
+            Ausência de Histórico & Falha de processamento (div 0) & Imputação da Mediana Global (20,2\%) & Manutenção da calibração do modelo \\ \bottomrule
+            \end{tabular}%
+            }
+            \end{table}
+    
+    A utilização da Mediana Global como mecanismo de imputação para disciplinas recém-criadas evitou falhas decorrentes da ausência de dados históricos, indicando que o aplicativo sustenta a estabilidade operacional mesmo diante de lacunas na base histórica da instituição.
+    
+            No contexto da interface, a ausência de dados históricos é tratada de forma transparente para evitar falsas percepções de facilidade por parte do estudante. Caso uma disciplina recém-criada (que recebeu a imputação automática da Mediana Global de 20,2\%) seja inspecionada, seu cartão na matriz curricular exibe uma nota explicativa indicando que o percentual de insucesso apresentado é uma estimativa calculada a partir do comportamento mediano histórico do curso. Para disciplinas com múltiplas turmas ofertadas, estas são organizadas em um menu expansível vertical dentro do próprio cartão, permitindo ao aluno navegar entre as opções de horários sem perder o contexto da disciplina original.
+    
+            Os testes também validaram a persistência temporária das escolhas do usuário durante a sessão de utilização. As turmas selecionadas permanecem armazenadas localmente no navegador, permitindo a continuidade da montagem da grade sem necessidade de reconfiguração após atualizações da interface ou navegações.
+    
+            \section{Discussão dos resultados}
+    
+            A análise integrada dos resultados indica que a união estrutural entre a visualização curricular, a modelagem de esforço e a construção interativa de horários pode gerar benefícios práticos complementares. Esses resultados reforçam observações da literatura acerca da fragmentação de informações acadêmicas em múltiplos sistemas institucionais, indicando que a integração curricular e temporal pode ser operacionalizada em uma única interface, reunindo características com potencial de reduzir o esforço de planejamento durante o processo de matrícula.
+    
+            Em primeiro lugar, a centralização e visualização interativa das informações mitigam os efeitos da fragmentação informacional observada no processo de matrícula tradicional. Conforme discutido na modelagem do problema, o discente precisava interagir de forma descontínua com três ambientes distintos (a matriz curricular em formato textual/PDF, a página de horários do Registro Escolar e o sistema de gestão SAPIENS). O GRADEON, ao unificar o explorador curricular e o construtor de cronograma semanal em uma interface única, foi projetado para reduzir o esforço operacional associado à busca de informações e mitigar a fragmentação informacional decorrente dessa dispersão. O discente deixa de atuar como um integrador manual de tabelas, passando a interagir com representações visuais unificadas.
+    
+            No que tange à modelagem quantitativa do esforço acadêmico, os testes com a Equação~(\ref{eq:balanceamento}) indicaram que a abordagem baseada unicamente na contagem de créditos apresenta limitações substanciais. Observou-se que o total de créditos, isoladamente, é insuficiente para capturar a carga de trabalho empírica de um período letivo. Ao incluir a taxa histórica de insucesso acadêmico geral, o modelo produziu estimativas mais alinhadas à realidade das disciplinas. Da mesma forma, os resultados constataram o funcionamento do ``efeito de compensação'' (ou amortecimento) atrelado à normalização baseada no padrão de 20 créditos. 
+            
+            Sem essa normalização, o algoritmo demonstrava tendência a punir desproporcionalmente semestres curtos que contivessem disciplinas isoladas de alto índice de insucesso, gerando falsos-positivos de sobrecarga severa. Com o novo cálculo, a sensibilidade do diagnóstico foi calibrada, produzindo estimativas mais alinhadas ao esforço relativo e permitindo aos estudantes simular, em tempo real, estratégias de diluição ao mesclar componentes críticos com disciplinas amortecedoras.
+    
+            Além disso, os testes arquiteturais indicaram o efeito da inclusão de regras de domínio para tratar imperfeições nos dados acadêmicos. A exclusão de disciplinas de monografia do cálculo do insucesso semestral mostrou-se necessária, uma vez que sua avaliação conceitual não se alinhava à métrica de esforço linear do modelo.
+            
+            Do mesmo modo, ao observar o comportamento de componentes recém-criados no currículo, notou-se que a ausência de histórico resultaria na atribuição de 0\% de insucesso (falsa facilidade). A imputação da mediana geral nesses casos blindou a calibração do modelo contra esses pontos cegos estatísticos. Observou-se também que a imposição de limites mecânicos, como o bloqueio da classificação de sobrecarga severa para planos contendo três ou menos componentes e o teto físico para alocações com sete ou mais disciplinas traduziu limites práticos importantes, mitigando o alarme excessivo em semestres com baixo volume bruto de aulas.
+    
+    
+    
+            \section{Replicabilidade e Manutenção dos Resultados}\label{sec:replicabilidade}
+    
+            Como um dos resultados práticos de engenharia do projeto, a arquitetura do GRADEON foi concebida para garantir a replicabilidade científica dos experimentos e a facilidade de manutenção para semestres subsequentes. O código-fonte integral da aplicação e os respectivos conjuntos de dados foram consolidados e disponibilizados em um repositório público na plataforma \textit{GitHub}.
+    
+            Para a reprodução exata dos resultados ou implantação de uma nova instância da ferramenta, o processo é estruturado em etapas sistemáticas detalhadas a seguir:
+    
+            \begin{enumerate}
+                \item \textbf{Clonagem do Repositório e Preparação do Ambiente:} A reprodução inicia-se com o \textit{download }do código-fonte do projeto a partir do repositório remoto via sistema de controle de versão Git. O ambiente local de execução requer a instalação prévia do interpretador \textit{Node.js} (versão LTS).
+    
+                \item \textbf{Resolução de Dependências:} A instalação das bibliotecas de terceiros necessárias (tais como \textit{React}, \textit{Axios}, \textit{Cheerio} e D3) é realizada por meio do comando \texttt{npm \textit{install}} gerenciado pelo utilitário \textit{npm} (\textit{Node Package Manager}). Este utilitário lê o arquivo de manifesto \texttt{\textit{package.json}} e resolve de forma determinística as versões compatíveis de cada pacote no diretório local \texttt{\textit{node\_modules}}.
+    
+                % Antigravity: Adicionado \allowbreak para garantir que scripts e caminhos quebrem linha e respeitem a margem
+                \item \textbf{Parametrização Letiva (Atualização do Catálogo):} Para direcionar o sistema a buscar uma matriz curricular ou grade de horários de um ano letivo específico, realiza-se a configuração de um único parâmetro de entrada. Nos \textit{scripts} de automação da coleta de dados (\texttt{scripts/\allowbreak prebuild-\allowbreak scrape.mjs} e \texttt{scripts/\allowbreak dti-schedule-\allowbreak scraper.mjs}), deve-se alterar o valor numérico atribuído à chave \texttt{ano} dentro do objeto \texttt{CONFIG} (por exemplo, de 2026 para o ano desejado). O mesmo parâmetro também está presente como valor padrão nos argumentos das funções de requisição ao catálogo em \texttt{src/data/\allowbreak catalogScraper.ts} e \texttt{src/data/\allowbreak scraper.ts}.
+    
+                \item \textbf{Alimentação do Histórico de Desempenho:} Caso seja necessário atualizar as estatísticas de esforço pedagógico, o arquivo de dados históricos \texttt{historico-\allowbreak disciplina.csv} (localizado em \texttt{src/data/}) deve ser substituído por uma nova versão exportada a partir do Portal de Dados Abertos da UFV. O arquivo deve manter a normalização de colunas contendo os cabeçalhos de identificação da disciplina, total de estudantes, reprovações e abandonos, estruturados com o delimitador de ponto e vírgula (\texttt{;}).
+    
+                \item \textbf{Execução do Pipeline de Ingestão e Processamento:} O processamento de dados ocorre em lote por meio de uma esteira automatizada disparada pelo comando \texttt{npm\textit{ run scrape}} ou de forma encadeada no comando \texttt{npm \textit{run dev}} (que executa a raspagem, a integração do CSV e o servidor de desenvolvimento em sequência). Este pipeline executa as seguintes operações:
+                \begin{itemize}
+                    \item O \textit{scraper} do catálogo conecta-se de forma assíncrona ao portal de dados da instituição e extrai as disciplinas e pré-requisitos oficiais para o ano configurado, gerando a base JSON intermediária (\texttt{src/data/\allowbreak scrapedData.json}).
+                    \item O interpretador executa o script \texttt{src/scripts/\allowbreak csv\_parser.mjs}, que processa o histórico acadêmico consolidado, agregando a soma de estudantes, reprovações e evasões. A taxa histórica de insucesso acadêmico individual de cada matéria é computada pela divisão da soma de reprovações e abandonos pelo total de discentes matriculados.
+                    \item Por fim, o \textit{script} calcula a mediana global de insucesso de todo o curso e realiza a injeção desses dados e do indicador de mediana final no arquivo JSON estruturado.
+                \end{itemize}
+    
+                \item \textbf{Compilação e Inicialização Local:} A execução local da ferramenta para uso imediato do discente ocorre por meio do servidor de desenvolvimento em tempo real gerado pelo Vite (\texttt{npm run dev}). Para distribuição pública em servidores de produção, a compilação final estática é consolidada gerando a pasta \texttt{dist} de forma otimizada para o navegador.
+            \end{enumerate}
+    
+            Este fluxo garante que os resultados de balanceamento acadêmico e as simulações semanais de turmas reflitam a realidade de novas grades semestrais sem a necessidade de reescrever ou alterar a lógica interna do sistema.
+
+            \chapter{Limitações}
+
+            O recorte institucional adotado (curso de Sistemas de Informação da UFV campus Rio Paranaíba) foi uma decisão de projeto. Concentrar a avaliação em um único curso com matriz curricular conhecida permitiu isolar variáveis e testar a heurística contra dados reais de insucesso acadêmico e oferta de turmas sem o ruído introduzido por diferenças de nomenclatura, regime acadêmico ou estrutura pedagógica. Essa restrição, contudo, significa que a generalização do modelo para outros cursos ou campus não pode ser simplesmente assumida: será necessário avaliar caso a caso para compreender as individualidades e suas intersecções entre si.  
+
+            No plano da cobertura curricular, disciplinas optativas e facultativas não foram incorporadas ao explorador. Essa lacuna é particularmente relevante em semestres finais, quando o estudante frequentemente recorre a eletivas para integralizar créditos pendentes e a omissão desses componentes reduz a fidelidade do planejamento. A decisão também considerou uma questão espacial: o \textit{web scraping} de optativas exige consultas cruzadas a múltiplos departamentos, cada qual com seu próprio padrão de oferta, e a interface precisaria acomodar visualmente dezenas de disciplinas adicionais em uma grade já densa. Pela mesma razão, não há suporte a dispositivos móveis (\textit{mobile}).  A visualização panorâmica da matriz e a mecânica de arrastar e soltar não foram projetadas para telas verticais, e uma adaptação responsiva exigiria reformular a arquitetura de interação por completo. Ambas as limitações são contornáveis em ciclos futuros de desenvolvimento, mas representam escolhas de escopo dentro do tempo disponível para a pesquisa.
+
+            O catálogo atualmente vigente (2026) foi priorizado no último ciclo de desenvolvimento para garantir que os dados raspados correspondessem à grade efetivamente encontrada pelos estudantes no sistema de matrículas. Essa prioridade implicou que as figuras da monografia, geradas em ciclo anterior, retratam uma versão desatualizada da interface em relação ao código atual. Contudo, a arquitetura dos sistemas institucionais da UFV dos quais os dados são obtidos segue um padrão previsível e estável: o endpoint de consulta ao catálogo varia apenas pelo ano na URL, sem alterações na estrutura dos registros retornados. Dessa forma, a compatibilidade com catálogos anteriores se reduz à substituição de um dígito no parâmetro de ano durante a raspagem, não exigindo adaptações na lógica de mesclagem dos dados nem na heurística de balanceamento. Ainda assim, optou-se por modelar o currículo como dado estático embutido no código-fonte, simplificando a implementação inicial visando flexibilidade, e a camada de seleção dinâmica de catálogos e cursos foi postergada para um ciclo futuro de desenvolvimento.
+
+            \chapter{Conclusão}
+
+            Esta pesquisa propôs e implementou uma arquitetura integrada de apoio à decisão acadêmica que reúne, em um único ambiente, as informações curriculares, as restrições de matrícula e as ferramentas de planejamento acadêmico que antes estavam dispersas em múltiplos sistemas institucionais. O GRADEON entrega ao estudante de Sistemas de Informação da UFV campus Rio Paranaíba um explorador visual da matriz curricular, um mecanismo de simulação de grades semanais livre de colisões de horário e, como contribuição central, uma heurística de balanceamento de esforço acadêmico capaz de classificar diferentes composições de semestre em categorias que vão de Carga Reduzida a Sobrecarga Severa.
+
+            A principal contribuição científica reside na própria concepção dessa heurística. Diferente de planejadores curriculares tradicionais, que se limitam a detectar colisões de horário ou a somar créditos de forma linear, o modelo proposto normaliza a carga horária pelo padrão de 20 créditos, amplifica o resultado pela taxa histórica de insucesso acadêmico e aplica um fator de desconto proporcional ao número de disciplinas amortecedoras incluídas na seleção. O resultado é uma métrica composta que reflete, de forma aproximada porém consistente, a intensidade de esforço esperada para o semestre. A avaliação por cenários, documentada no Apêndice~\ref{sec:apendice}, mostra que a classificação produzida pelo modelo se alinha ao julgamento pedagógico esperado para cada configuração testada, incluindo a correta degradação entre faixas conforme a inserção ou remoção de disciplinas de baixo insucesso.
+
+            O estudo também compreende uma tensão fundamental no planejamento acadêmico: o esforço educacional é influenciado tanto por fatores quantificáveis (créditos, índices de insucesso acadêmico) quanto por condicionantes subjetivos (inserção no mercado, rotinas de estudo, momentos pessoais). O GRADEON responde a essa dualidade adotando uma postura consultiva, não restritiva. O sistema orienta, informa e alerta, mas não substitui completamente o julgamento da coordenação de curso, de um orientador pedagógico ou do próprio estudante. Uma ``Sobrecarga Severa'' pode ser uma escolha legítima para um aluno em regime integral sem vínculo empregatício, assim como uma ``Carga Reduzida'' pode ser a decisão correta para quem precisa conciliar estágio e estudo. Ao preservar a agência do discente e simultaneamente expor as implicações estatísticas de suas escolhas, a ferramenta cumpre seu papel sem invadir o espaço decisório que cabe ao estudante e à administração acadêmica.
+
+            Em síntese, o trabalho entrega um sistema em que o mecanismo analítico informa em vez de impor. A plataforma assegura a proteção contra violações estruturais de grade (como colisões de horário) enquanto preserva a flexibilidade necessária para que cada estudante construa o percurso que melhor se adapta à sua realidade. As limitações identificadas não comprometem a validade da prova de conceito, mas definem uma agenda para a evolução da ferramenta.
+
+            \section{Trabalhos futuros}
+
+            As limitações identificadas neste trabalho apontam direções naturais de continuidade, organizáveis em três frentes complementares: expansão horizontal (cobertura institucional e curricular), aprofundamento metodológico (modelagem preditiva e individualização) e validação externa (experimentação com usuários reais).
+
+            Na frente de expansão horizontal, o primeiro passo natural é a generalização do modelo para além do curso de Sistemas de Informação. A criação de seletores dinâmicos de catálogos permitiria ao usuário escolher a versão do currículo aplicável ao seu planejamento, e a adaptação do algoritmo para mapear padrões de dificuldade compartilhados entre diferentes matrizes curriculares viabilizaria o uso da ferramenta por outros cursos da UFV. Associada a essa generalização, a implementação de um seletor de catálogos com versionamento semântico endereçaria diretamente a limitação da dependência de um catálogo único, permitindo que estudantes vinculados a diferentes anos curriculares usem a ferramenta com seus dados específicos. Ainda no plano horizontal, a incorporação de disciplinas optativas e facultativas demandará estratégias de \textit{web scraping} multi departamental e reformulações na interface para acomodar visualmente um volume maior de componentes, incluindo o suporte a dispositivos móveis, que exigirá uma arquitetura de interação redesenhada para telas verticais sem fragmentar o conteúdo.
+
+            Na frente metodológica, o motor de balanceamento pode evoluir de um modelo puramente determinístico para um sistema com capacidade de aprendizado estatístico. A integração de dados longitudinais permitiria calibrar os limiares da heurística com base no desempenho observado de cortes reais, em vez de abatimentos empíricos fixos. O modelo também poderia passar a reconhecer o contexto prévio do aluno, como seu histórico de reprovações, a carga horária de semestres anteriores e sua situação de vínculo empregatício, para individualizar o diagnóstico. A longo prazo, a edição manual das metas de carga letiva pelo discente (``neste semestre quero estudar menos porque estou estagiando'') poderia ser incorporada como parâmetro explícito da equação.
+
+            A validação da heurística foi conduzida exclusivamente por meio de simulações sistemáticas sobre dados históricos. Como desdobramento natural, estudos futuros podem estruturar um acompanhamento com estudantes voluntários durante o período de matrícula, confrontando as estimativas de esforço produzidas pelo modelo com a percepção subjetiva de carga de trabalho relatada pelos participantes e com seu desempenho acadêmico ao final do semestre. Esse desenho experimental permitiria refinar os limiares da heurística com base em evidências empíricas e investigar o impacto real da ferramenta sobre a qualidade das decisões de planejamento dos discentes, fechando o ciclo entre a proposta analítica e sua efetividade prática.
+
+            
+            Por fim, o escopo de dados explorados junto ao Portal de Dados Abertos da UFV limitou-se ao histórico de desempenho em disciplinas. O portal reúne também conjuntos sobre pesquisa, extensão, assistência estudantil e servidores, que permaneceram fora da análise. Trata-se de um recorte necessário para viabilizar a prova de conceito, mas que deixa inexploradas correlações potencialmente valiosas entre desempenho acadêmico e variáveis socioeconômicas ou de participação em programas institucionais.
+
+            % ----------------------------------------------------------
+            % ELEMENTOS PÓS-TEXTUAIS
+            % ----------------------------------------------------------
+            \postextual
+    
+            \begin{apendicesenv}
+    
+            \chapter{Detalhamento dos cenários de simulação}\label{sec:apendice}
+
+            Este apêndice apresenta a descri\c{c}\~{a}o estruturada de cada um dos oito cen\'{a}rios de simula\c{c}\~{a}o conduzidos para validar o comportamento e a sensibilidade do algoritmo do GRADEON. Para cada cen\'{a}rio, s\~{a}o detalhados os requisitos (disciplinas selecionadas, cr\'{e}ditos e objetivos do teste) e os resultados obtidos (classifica\c{c}\~{a}o e \textit{score}).
+
+            \medskip
+
+            \noindent\textbf{Cen\'{a}rio 1 -- Grade Perfeitamente Balanceada}
+
+            \textbf{Objetivo:} Testar o equil\'{i}brio dinâmico ao intercalar disciplinas de alto insucesso com disciplinas amortecedoras.
+
+            \textbf{Disciplinas:} C\'{a}lculo I (MAP161), L\'{o}gica (SIN213), Inform\'{a}tica e Sociedade (SIN214), Intera\c{c}\~{a}o Humano-Computador (SIN310), Laborat\'{o}rio de Programa\c{c}\~{a}o (MAP285).\\
+            \textbf{Cr\'{e}ditos:} 20. \\
+            \textbf{Score:} 1,131. \\
+            \textbf{Classifica\c{c}\~{a}o:} Grade Balanceada. \\
+            \textbf{An\'{a}lise:} Do ponto de vista de pr\'{e}-requisitos, o conjunto \'{e} coerente: C\'{a}lculo I e L\'{o}gica n\~{a}o possuem depend\^{e}ncias entre si, e as demais disciplinas (Inform\'{a}tica e Sociedade, IHC e Laborat\'{o}rio de Programa\c{c}\~{a}o) podem ser cursadas em paralelo, sem viola\c{c}\~{a}o de cadeias formais. Com 20 cr\'{e}ditos, exatamente a carga padr\~{a}o de um semestre, e tr\^{e}s disciplinas de baixo insucesso (taxa inferior a 15\%), o fator de desconto reduz o \textit{score} para 1,131, valor que se enquadra na faixa de equil\'{i}brio. O resultado demonstra a capacidade do modelo de amortecer a press\~{a}o estat\'{i}stica de disciplinas cr\'{i}ticas por meio da intercala\c{c}\~{a}o estrat\'{e}gica de componentes de baixo risco, sem comprometer a progress\~{a}o acad\^{e}mica.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 2 -- Sobrecarga F\'{i}sica Extrema}
+
+            \textbf{Objetivo:} Verificar a atua\c{c}\~{a}o simultânea das tr\^{e}s camadas de restri\c{c}\~{a}o (pr\'{e}-requisitos, hor\'{a}rios e balanceamento).
+
+            \textbf{Disciplinas:} 7 disciplinas (C\'{a}lculo I, Programa\c{c}\~{a}o I, \'{A}lgebra Linear, Estat\'{i}stica, Inform\'{a}tica e Sociedade, L\'{o}gica, Introdu\c{c}\~{a}o \`{a} Administra\c{c}\~{a}o).\\
+            \textbf{Cr\'{e}ditos:} 30. \\
+            \textbf{Score:} N/A (Sobrecarga Severa). \\
+            \textbf{Classifica\c{c}\~{a}o:} Sobrecarga Severa. \\
+            \textbf{An\'{a}lise:} Este cen\'{a}rio viola simultaneamente tr\^{e}s camadas de restri\c{c}\~{a}o. Primeiro, o volume de sete disciplinas atinge o limite f\'{i}sico m\'{a}ximo (a partir do qual a classifica\c{c}\~{a}o \'{e} fixada como \textit{Sobrecarga Severa}), independentemente do c\'{a}lculo da f\'{o}rmula heur\'{i}stica. Segundo, a cadeia de pr\'{e}-requisitos \'{e} violada: \'{A}lgebra Linear e Estat\'{i}stica dependem de C\'{a}lculo I, que n\~{a}o pode ser conclu\'{i}do no mesmo semestre em que ambas s\~{a}o cursadas. Terceiro, a grade hor\'{a}ria de 30 cr\'{e}ditos excede a capacidade semanal do estudante, gerando colis\~{o}es f\'{i}sicas entre as turmas. O sistema sinaliza cada infra\c{c}\~{a}o individualmente, permitindo que o aluno identifique quais componentes remover ou reagendar para regularizar a matr\'{i}cula.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 3 -- Sobrecarga Cognitiva Extrema}
+
+            \textbf{Objetivo:} Validar a classifica\c{c}\~{a}o de sobrecarga em uma sele\c{c}\~{a}o com alta densidade de insucesso, por\'{e}m sem viola\c{c}\~{o}es estruturais.
+
+            \textbf{Disciplinas:} \'{A}lgebra Linear (MAT136), Matem\'{a}tica Discreta (MAT138), Computa\c{c}\~{a}o Orientada a Objetos (SIN141), Organiza\c{c}\~{a}o de Computadores (SIN220), Banco de Dados I (SIN314).\\
+            \textbf{Cr\'{e}ditos:} 22. \\
+            \textbf{Score:} 1,573. \\
+            \textbf{Classifica\c{c}\~{a}o:} Sobrecarga Severa. \\
+            \textbf{An\'{a}lise:} Embora as cinco disciplinas n\~{a}o possuam depend\^{e}ncias diretas entre si, o que torna a matr\'{i}cula regimentalmente vi\'{a}vel, a aus\^{e}ncia de componentes amortecedores eleva o \textit{score} para 1,573, o maior entre todos os cen\'{a}rios simulados. Com zero disciplinas de baixo insucesso (taxa inferior a 15\%), o fator de desconto permanece unit\'{a}rio, e a m\'{e}dia de insucesso elevada empurra o c\'{a}lculo al\'{e}m do limiar de 1,50. O cen\'{a}rio ilustra o papel informativo do sistema: a matr\'{i}cula \'{e} autorizada por inexistir impedimento formal, mas acompanhada de alerta pedag\'{o}gico sobre o risco acad\^{e}mico.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 4 -- Amortecimento por Baixo Volume}
+
+            \textbf{Objetivo:} Demonstrar a atenua\c{c}\~{a}o matem\'{a}tica do \textit{score} em sele\c{c}\~{o}es com poucas disciplinas de alto insucesso.
+
+            \textbf{Disciplinas:} C\'{a}lculo I (MAP161), Programa\c{c}\~{a}o I (MAP298), Matem\'{a}tica Discreta (MAT138).\\
+            \textbf{Cr\'{e}ditos:} 16. \\
+            \textbf{Score:} 1,305. \\
+            \textbf{Classifica\c{c}\~{a}o:} Carga Elevada. \\
+            \textbf{An\'{a}lise:} Com tr\^{e}s disciplinas e 16 cr\'{e}ditos, o \textit{score} de 1,305 enquadra-se na faixa de 1,25 a 1,50 (Carga Elevada). Este cen\'{a}rio demonstra a intera\c{c}\~{a}o entre os dois mecanismos de amortecimento do modelo: o baixo volume de cr\'{e}ditos (16 contra 20 de refer\^{e}ncia) reduz o termo \texttt{totalCredits~/~20} para 0,8, e a regra do limitador superior (\textit{capping}) impede a classifica\c{c}\~{a}o como \textit{Sobrecarga Severa} quando h\'{a} apenas tr\^{e}s disciplinas. Em termos de pr\'{e}-requisitos, as tr\^{e}s disciplinas pertencem a per\'{i}odos distintos e n\~{a}o formam cadeias de depend\^{e}ncia entre si, o que torna a sele\c{c}\~{a}o academicamente vi\'{a}vel. Contudo, a presen\c{c}a de C\'{a}lculo I e Programa\c{c}\~{a}o I no mesmo per\'{i}odo demanda carga cognitiva elevada, refletida na classifica\c{c}\~{a}o obtida.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 5 -- Carga Reduzida (Semestre focado em est\'{a}gio)}
+
+            \textbf{Objetivo:} Simular um semestre de carga leve, compat\'{i}vel com atividades externas como est\'{a}gio.
+
+            \textbf{Disciplinas:} Inform\'{a}tica e Sociedade (SIN214), Intera\c{c}\~{a}o Humano-Computador (SIN310), Laborat\'{o}rio de Programa\c{c}\~{a}o (MAP285).\\
+            \textbf{Cr\'{e}ditos:} 8. \\
+            \textbf{Score:} 0,377. \\
+            \textbf{Classifica\c{c}\~{a}o:} Carga Reduzida. \\
+            \textbf{An\'{a}lise:} Com apenas 8 cr\'{e}ditos dispersos em tr\^{e}s disciplinas de baixo insucesso hist\'{o}rico, o \textit{score} de 0,377 situa-se muito abaixo do limiar inferior de equil\'{i}brio (0,75). As tr\^{e}s disciplinas (Inform\'{a}tica e Sociedade, IHC e Laborat\'{o}rio de Programa\c{c}\~{a}o) n\~{a}o apresentam rela\c{c}\~{o}es de pr\'{e}-requisito entre si, o que viabiliza a matr\'{i}cula simult\^{a}nea. Do ponto de vista pedag\'{o}gico, a classifica\c{c}\~{a}o de \textit{Carga Reduzida} reflete um semestre compat\'{i}vel com atividades externas (est\'{a}gio, extens\~{a}o), mas o sistema alerta que a baixa densidade de cr\'{e}ditos pode prolongar a dura\c{c}\~{a}o do curso al\'{e}m do per\'{i}odo regular.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 6 -- Volume Insuficiente para An\'{a}lise}
+
+            \textbf{Objetivo:} Validar a regra de fixa\c{c}\~{a}o para sele\c{c}\~{o}es com menos de tr\^{e}s disciplinas.
+
+            \textbf{Disciplinas:} C\'{a}lculo I (MAP161), Programa\c{c}\~{a}o I (MAP298).\\
+            \textbf{Cr\'{e}ditos:} 12. \\
+            \textbf{Score:} N/A (fixado). \\
+            \textbf{Classifica\c{c}\~{a}o:} requer 3+ disciplinas. \\
+            \textbf{An\'{a}lise:} Com apenas duas disciplinas, o sistema desativa integralmente a f\'{o}rmula heur\'{i}stica e fixa a classifica\c{c}\~{a}o como \textit{requer 3+ disciplinas}, independentemente das taxas de insucesso ou dos cr\'{e}ditos envolvidos. A decis\~{a}o de projeto baseia-se no princ\'{i}pio de que um semestre com menos de tr\^{e}s componentes n\~{a}o produz amostragem significativa para o c\'{a}lculo de balanceamento. Em termos de pr\'{e}-requisitos, C\'{a}lculo I e Programa\c{c}\~{a}o I podem ser cursados simultaneamente (n\~{a}o h\'{a} depend\^{e}ncia formal entre eles), mas o insucesso elevado de ambas torna a carga acad\^{e}mica superior ao que a classifica\c{c}\~{a}o fixada sugere. Essa configura\c{c}\~{a}o representa uma limita\c{c}\~{a}o deliberada do modelo para conjuntos reduzidos.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 7 -- Efeito Amortecedor (Inser\c{c}\~{a}o de disciplinas amortecedoras)}
+
+            \textbf{Objetivo:} Evidenciar a redu\c{c}\~{a}o do \textit{score} pela inser\c{c}\~{a}o estrat\'{e}gica de disciplinas de baixo insucesso.
+
+            \textbf{Disciplinas:} \'{A}lgebra Linear (MAT136), Matem\'{a}tica Discreta (MAT138), Intera\c{c}\~{a}o Humano-Computador (SIN310), Laborat\'{o}rio de Programa\c{c}\~{a}o (MAP285), Inform\'{a}tica e Sociedade (SIN214).\\
+            \textbf{Cr\'{e}ditos:} 22. \\
+            \textbf{Score:} 1,321. \\
+            \textbf{Classifica\c{c}\~{a}o:} Carga Elevada. \\
+            \textbf{An\'{a}lise:} Este cen\'{a}rio espelha o Cen\'{a}rio~3, mas com a inser\c{c}\~{a}o de tr\^{e}s disciplinas amortecedoras (IHC, Laborat\'{o}rio de Programa\c{c}\~{a}o e Inform\'{a}tica e Sociedade), resultando em cinco disciplinas e 22 cr\'{e}ditos. O \textit{score} cai de 1,573 (Sobrecarga Severa) para 1,321 (Carga Elevada), uma redu\c{c}\~{a}o de aproximadamente 16\%. O fator de desconto computa tr\^{e}s disciplinas de baixo insucesso, gerando 1 -- 3 $\times$ 0,04 = 0,88, que atenua o termo principal da f\'{o}rmula. Em contraste com o Cen\'{a}rio~3, em que a m\'{e}dia de insucesso atuava sem resist\^{e}ncia, a presen\c{c}a de componentes de baixo risco dilui a m\'{e}dia ponderada e reduz a press\~{a}o estat\'{i}stica. Em termos de pr\'{e}-requisitos, \'{A}lgebra Linear e Matem\'{a}tica Discreta n\~{a}o mant\^{e}m depend\^{e}ncia com as amortecedoras inseridas, confirmando que a estrat\'{e}gia de intercala\c{c}\~{a}o independe das cadeias formais.
+
+            \bigskip
+
+            \noindent\textbf{Cen\'{a}rio 8 -- Exce\c{c}\~{a}o Operacional (Conflito de Hor\'{a}rio Direto)}
+
+            \textbf{Objetivo:} Validar o bloqueio autom\'{a}tico da grade diante de colis\~{a}o f\'{i}sica exata de hor\'{a}rios.
+
+            \textbf{Disciplinas:} Programa\c{c}\~{a}o I (MAP298), Teoria Geral da Administra\c{c}\~{a}o (CAD015), L\'{o}gica (SIN213).\\
+            \textbf{Cr\'{e}ditos:} 14. \\
+            \textbf{Score:} 0,974. \\
+            \textbf{Classifica\c{c}\~{a}o:} Grade Balanceada. \\
+            \textbf{An\'{a}lise:} Este cen\'{a}rio valida a \'{u}nica situa\c{c}\~{a}o em que o sistema bloqueia a matr\'{i}cula: a colis\~{a}o f\'{i}sica exata de hor\'{a}rios. O \textit{score} de 0,974 enquadra-se na faixa de equil\'{i}brio (0,75 a 1,25), e as tr\^{e}s disciplinas n\~{a}o apresentam viola\c{c}\~{o}es de pr\'{e}-requisito entre si (Programa\c{c}\~{a}o I, TGA e L\'{o}gica podem ser cursadas simultaneamente). No entanto, a sobreposi\c{c}\~{a}o exata de hor\'{a}rio entre uma turma de Programa\c{c}\~{a}o I e TGA impede a exporta\c{c}\~{a}o da grade. A escolha de n\~{a}o resolver o conflito automaticamente \'{e} intencional: em vez de propor um rearranjo que pode n\~{a}o refletir as prefer\^{e}ncias reais do estudante, o sistema delega a resolu\c{c}\~{a}o ao usu\'{a}rio, que pode optar por outra combina\c{c}\~{a}o de turmas ou substituir um dos componentes.
+    
+            \end{apendicesenv}
+    
+            % Referências bibliográficas
+    
+            \bibliography{referencias}
+    
+            \end{document}
+                    
